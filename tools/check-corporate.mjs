@@ -24,7 +24,7 @@ for (const [i, file] of files.entries()) {
   assert(title && !titles.has(title), file + ": missing or duplicate title");
   titles.add(title);
   assert(html.includes('rel="canonical" href="' + group.domain + routes[i] + '"'), file + ": canonical mismatch");
-  assert(html.includes('href="/corporate.css?v=1"'), file + ": missing corporate CSS");
+  assert(html.includes('href="/corporate.css?v=2"'), file + ": missing corporate CSS");
   assert(html.includes("<details class=\"mobile-nav\">"), file + ": missing native mobile navigation");
   assert(html.includes("id=\"main\""), file + ": missing accessible main");
   assert(!/[↗→]/.test(html), file + ": use font-independent link icons");

@@ -80,8 +80,8 @@ function layout(page) {
   <link rel="icon" href="${group.mark}" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/corporate.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/corporate.css?v=2">
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script>
 </head>
 <body>
