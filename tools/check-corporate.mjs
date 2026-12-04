@@ -12,11 +12,12 @@ const files = routes.map(route => route === "/" ? "index.html" : route.slice(1) 
 assert.equal(new Set(routes).size, 8);
 assert(exists(group.mark.slice(1)), "Corporate brand mark missing");
 assert(exists("corporate.css"), "Corporate CSS missing");
-assert(exists("assets/pegasus-corporate-flight-v1.png"), "Original Pegasus flight artwork missing");
+assert(exists("assets/pegasus-corporate-watermark-v1.png"), "Original modern Pegasus watermark missing");
 const css = read("corporate.css");
 assert(css.includes("--ink:#111e2d") && css.includes("--white:#fff"), "Design tokens changed");
 assert(css.includes(".mobile-nav[open] .mobile-links"), "Responsive navigation missing");
-assert(css.includes(".home .hero::after") && css.includes("pegasus-corporate-flight-v1.png"), "Homepage brand artwork missing");
+assert(css.includes(".corporate-inner::before"), "Interior page watermark missing");
+assert(css.includes(".home .hero::after") && css.includes("pegasus-corporate-watermark-v1.png"), "Homepage brand artwork missing");
 
 const titles = new Set();
 for (const [i, file] of files.entries()) {
@@ -26,7 +27,7 @@ for (const [i, file] of files.entries()) {
   assert(title && !titles.has(title), file + ": missing or duplicate title");
   titles.add(title);
   assert(html.includes('rel="canonical" href="' + group.domain + routes[i] + '"'), file + ": canonical mismatch");
-  assert(html.includes('href="/corporate.css?v=3"'), file + ": missing corporate CSS");
+  assert(html.includes('href="/corporate.css?v=4"'), file + ": missing corporate CSS");
   assert(html.includes("<details class=\"mobile-nav\">"), file + ": missing native mobile navigation");
   assert(html.includes("id=\"main\""), file + ": missing accessible main");
   assert(!/[↗→]/.test(html), file + ": use font-independent link icons");

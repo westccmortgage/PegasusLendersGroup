@@ -81,10 +81,10 @@ function layout(page) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/corporate.css?v=3">
+  <link rel="stylesheet" href="/corporate.css?v=4">
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script>
 </head>
-<body>
+<body class="${page.key === "home" ? "corporate-home" : "corporate-inner"}">
   <a class="skip" href="#main">Skip to content</a>
   ${header(page.active || page.key)}
   <main id="main" tabindex="-1">
