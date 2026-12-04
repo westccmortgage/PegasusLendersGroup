@@ -1,14 +1,30 @@
-# Pegasus Lenders Group
+# Pegasus Lenders Group LLC
 
-> Private real estate credit relationships for individually reviewed business-purpose financing scenarios.
+> A business group focused on real estate capital, business networks and the development of financial platforms.
 
-## Core pages
+## Corporate pages
+- https://pegasuslendersgroup.com/about — The Group
+- https://pegasuslendersgroup.com/businesses — Businesses
+- https://pegasuslendersgroup.com/leadership — Leadership
+- https://pegasuslendersgroup.com/insights — Insights
+- https://pegasuslendersgroup.com/partnerships — Partnerships
+- https://pegasuslendersgroup.com/contact — Contact
+
+## Business lines
+- Pegasus Capital Network — Business and capital connectivity — https://pegasuscapitalnetwork.com/
+- Pegasus Direct Lending — Private real estate credit — https://pegasuslendersgroup.com/direct-lending
+- Pegasus Private Network — Real-world asset initiatives — https://pegasusprivatenetwork.com/
+Pegasus Direct Lending is a developing initiative; it is not represented as an active investment offering.
+
+## Pegasus Perspectives
+- https://pegasuslendersgroup.com/insights/building-for-the-long-term — Building for the long term
+
+## Existing capital relationships
 - https://pegasuslendersgroup.com/capital-providers — lenders and capital providers publish criteria
 - https://pegasuslendersgroup.com/financing-scenarios — sponsors and borrowers submit defined scenarios
 - https://pegasuslendersgroup.com/credit-criteria — screening factors
 - https://pegasuslendersgroup.com/how-it-works — direct human-led process
-- https://pegasuslendersgroup.com/development-experience — selected development experience
-- https://pegasuslendersgroup.com/about — roles and ecosystem
+- https://pegasuslendersgroup.com/development-experience — selected development experience, not a loan track record
 - https://pegasuslendersgroup.com/disclosures — legal and regulatory boundaries
 
-Pegasus does not accept investments, loan commitments, sensitive documents, or payments through the website. No financing or matching outcome is guaranteed.
+The corporate website does not accept investments, loan commitments, sensitive documents or payments. No financing, matching, investment return or closing is guaranteed.

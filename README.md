@@ -1,46 +1,58 @@
-# Pegasus Lenders Group
+# Pegasus Lenders Group LLC
 
 Source for [pegasuslendersgroup.com](https://pegasuslendersgroup.com).
 
-Pegasus Lenders Group is the private real estate credit and capital-relationship desk in the broader Pegasus ecosystem. The public site has two direct paths:
+The corporate website represents the group and its business lines. It is separate from product interfaces, capital intake and internal administration.
 
-1. Capital providers publish lending criteria and buy boxes.
-2. Sponsors and borrowers submit defined business-purpose real estate financing scenarios.
+## Corporate front — v1
 
-Every relationship is reviewed by a person. The site does not accept investments, loan commitments, sensitive documents, or payments.
+- **Design system:** `corporate.css` — white/off-white, restrained navy and graphite, Inter typography, generous spacing, fine rules. No decorative animation, property imagery or marketing card layouts. Each corporate page uses one subdued watermark of the original modern Pegasus emblem. The homepage has a single near-white illustrative architectural background; it does not depict a specific group asset.
+- **Corporate content:** `tools/corporate-content.mjs` — the approved public identity, business lines, navigation, editorial articles and verified media destinations. Update the public business registry here; do not duplicate it across pages.
+- **Generator:** `tools/generate-corporate.mjs` — generates all corporate pages plus sitemap and machine-readable public information. The HTML is committed for static hosting; no runtime framework or client-side router is required.
+- **Brand:** `assets/pegasus-corporate-mark-v1.png` is the existing Pegasus brand mark, optimized for the corporate header.
 
-## Ecosystem
+## Corporate pages
 
-- **Pegasus Capital Network:** voluntary profiles, criteria discovery, and member-directed introductions.
-- **Pegasus Lenders Group:** private real estate credit relationships and scenario review.
-- **West Coast Capital Investment:** project-specific opportunity review and structuring across real estate, private credit, and select ventures.
-- **California RDP:** development and construction execution.
+| Route | Purpose |
+|---|---|
+| `/` | Corporate identity and business lines |
+| `/about` | The Group — purpose and approach |
+| `/businesses` | Business lines and official destinations |
+| `/direct-lending` | Overview of the developing private credit initiative |
+| `/leadership` | Real leadership and founding experience |
+| `/insights` | Verified media and publications |
+| `/insights/building-for-the-long-term` | First corporate editorial perspective |
+| `/partnerships` | Professional collaboration |
+| `/contact` | Corporate inquiries |
 
-The roles must stay distinct. Do not present a project as a current capital raise unless the owner explicitly confirms it.
+The current business-purpose capital-relationship desk remains available at `/capital-providers`, `/financing-scenarios`, `/credit-criteria` and `/how-it-works`. The existing development experience page, conference landing page, legal pages, thank-you and 404 routes are preserved. Do not change their forms, routes, tracking fields, or legal text as part of corporate-only work.
 
-## Pages
+## Business boundaries
 
-- `/` — overview and routing
-- `/capital-providers` — lender criteria intake
-- `/financing-scenarios` — sponsor/borrower scenario intake
-- `/credit-criteria` — public screening criteria
-- `/how-it-works` — human-led process
-- `/development-experience` — limited execution evidence
-- `/about` — organization and ecosystem
-- `/aapl` — AAPL conference landing page
-- `/privacy`, `/terms`, `/disclosures` — legal pages
+Pegasus Capital Network is the business discovery platform. Pegasus Direct Lending is a developing private real estate credit initiative. Pegasus Private Network is an educational real-asset initiative.
 
-## Forms
-
-Netlify Forms detects two forms in static HTML:
-
-- `capital-provider-criteria`
-- `financing-scenario`
-
-Both collect UTM attribution, landing page, and referrer. The browser submits URL-encoded form data to Netlify and routes successful submissions to `/thank-you`.
+Do not make unverified claims of legal ownership, regulatory authority, current investment offerings, direct lending capacity, financing commitments or investment returns. Each business must be represented according to its actual operator, status and disclosures.
 
 ## Development
 
-Plain HTML, CSS, and vanilla JavaScript. No framework or build step is required for deployment.
+Generate or update only the corporate layer:
 
-Run `node tools/generate-site.mjs` after editing the site generator, then preview with `python3 -m http.server 8000`.
+```sh
+node tools/generate-corporate.mjs
+node tools/check-corporate.mjs
+```
+
+To regenerate the complete existing site, including its legacy workflow pages:
+
+```sh
+node tools/generate-site.mjs
+node tools/check-corporate.mjs
+```
+
+The editorial article registry is in `tools/corporate-content.mjs`. Add reviewed, factual articles there; the generator creates their pages, listing and sitemap entries. Keep the homepage layout unchanged.
+
+The full generator runs the corporate generation last. The static site remains deployed from the repository root; no change to the existing Netlify build configuration is required.
+
+The two existing Netlify Forms are `capital-provider-criteria` and `financing-scenario`. Preserve the consent language, UTM fields, form names and `/thank-you` handling. Corporate pages do not introduce new forms, payments, user accounts or administration.
+
+Keep corporate front changes separate from the central-admin work; review the deployment preview before production release.

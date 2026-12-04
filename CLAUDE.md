@@ -1,50 +1,48 @@
-# Pegasus Lenders Group — durable instructions
+# Pegasus Lenders Group — durable project instructions
 
 ## Canonical project
 
-- Website: https://pegasuslendersgroup.com
+- Corporate website: https://pegasuslendersgroup.com
 - Repository: https://github.com/westccmortgage/PegasusLendersGroup
-- Keep all production work in this repository.
+- Corporate front and central administration are distinct workstreams.
+- Keep production work in this repository and review changes on a separate feature branch before release.
 
-## Business model
+## Corporate foundation
 
-Pegasus Lenders Group is a human-led private real estate credit and capital-relationship desk. Its public website connects:
+Pegasus Lenders Group LLC is the corporate center of a developing business ecosystem. The corporate front represents the group, its verified business lines, leadership, insights and partnerships. Product functions remain on their own sites.
 
-- capital providers who publish real lending criteria; and
-- sponsors or borrowers who submit defined business-purpose real estate financing scenarios.
+- Pegasus Capital Network: voluntary business profiles, discovery and member-directed relationships.
+- Pegasus Direct Lending: developing private real estate credit initiative; current business-purpose capital relationships continue through the existing desk.
+- Pegasus Private Network: real-asset education and development of future infrastructure.
 
-It is not presented as a bank, depository institution, registered broker-dealer, investment adviser, crowdfunding portal, securities exchange, escrow, or automated underwriting platform. It does not accept money, loan commitments, investments, sensitive financial documents, or payments through the website. Do not promise financing, matching, returns, closings, or deal volume.
+Do not infer legal ownership or licensing from shared branding. Keep the actual operator, status, and regulated activity boundaries clear. Do not present projects as current capital raises without explicit owner approval and appropriate offering structure.
 
-Do not present Vista Del Mar, Pacific Palisades, or any other project as a current or confirmed fundraising opportunity without a new explicit owner instruction.
+## Design system
 
-## Ecosystem boundaries
+The corporate design is deliberately restrained and consistent with the Pegasus identity: white/off-white, graphite, navy, Inter, generous whitespace, simple text and fine horizontal rules.
 
-- Pegasus Capital Network: voluntary profiles, criteria discovery, and member-directed introductions.
-- Pegasus Lenders Group: specialized private real estate credit relationships and scenario review.
-- West Coast Capital Investment: project-specific opportunity review and structuring across real estate, private credit, and select ventures.
-- California RDP: development and construction execution.
+- Use `corporate.css` and the existing Pegasus corporate mark, not a different design on each page.
+- Maintain the stable corporate navigation: The Group, Businesses, Leadership, Insights, Partnerships, Contact.
+- No property photos, property addresses, stock imagery, decorative animation, colorful marketing cards, hero banners, fake statistics or unnecessary visual elements on the corporate front.
+- The approved original modern Pegasus emblem is the sole decorative brand watermark. The homepage may also use its approved, near-white illustrative architecture background. Do not present it as an actual property or portfolio; no other decorative imagery.
+- No new product application interfaces on the corporate front. The homepage represents the group, not a loan or investment sales funnel.
 
-Keep the roles separate and describe participation only when the relevant party has opted in.
+Update `tools/corporate-content.mjs` and `tools/generate-corporate.mjs`; regenerate the HTML using `node tools/generate-corporate.mjs` and run `node tools/check-corporate.mjs`. Do not independently hand-edit duplicate generated navigation or business lists.
 
-## Public experience
+## Existing workflows and compliance
 
-Primary paths:
+Preserve the existing human-led capital relationship workflows and legal pages. Keep the two Netlify Forms, their consent and attribution fields, submission paths, privacy and legal disclosures intact.
 
-1. Publish Your Lending Criteria.
-2. Submit a Financing Scenario.
+The public site is not represented as a bank, depository institution, registered broker-dealer, investment adviser, crowdfunding portal, securities exchange, escrow, automated underwriting or mortgage loan originator. It does not accept money, loan commitments, investments, sensitive financial documents or payments through the website. Do not promise financing, matching, returns, closing or deal volume.
 
-The process is human-led: intake, review, clarification, criteria comparison, direct introduction when appropriate. Do not build payments, subscriptions, investor accounts, accreditation automation, KYC/AML workflows, securities checkout, dashboards, or automated qualification.
+Do not introduce payments, subscriptions, investor accounts, automated qualification, accreditation or KYC/AML processes in the corporate front. Do not publish private owner information, project financing, balances, returns, internal financial data, or unconfirmed offerings.
 
-## Content and design
+Required legal pages remain Privacy, Terms and Disclosures. The corporate content registry stores only public information, not secrets or private strategy.
 
-Use short, precise copy. The visitor should understand the purpose quickly.
+## Release and integration
 
-Visual language: warm white, light stone, deep navy, graphite, restrained steel blue. Institutional, direct, financially serious, modern, and clean. No gold, crypto aesthetic, neon, or luxury-club styling.
-
-Project references may be used only as limited proof of execution unless the owner explicitly approves a live opportunity. Never publish private ownership, financing, cost, or return details without approval.
-
-## Forms and compliance
-
-Use Netlify Forms. Collect only business-contact and high-level criteria/scenario information. Do not request SSNs, bank statements, tax returns, government IDs, passwords, wiring instructions, or uploads of sensitive documents.
-
-Required legal pages: Privacy, Terms, and Disclosures. Every form must include consent language and must not create a commitment.
+- Corporate pages should not alter the existing capital-provider or financing-scenario forms, their processing, existing redirects, authentication, databases, environment variables, or internal administration.
+- New corporate pages have canonical URLs, unique titles and descriptions, shared navigation, and verified destinations.
+- Keep the sitemap and public descriptions synchronized by the generator.
+- Expand editorial content through Insights and its article registry; do not clutter the approved homepage or change the visual foundation to accommodate new articles.
+- Test desktop/mobile behavior, accessibility, links, and the existing workflow routes before release.
