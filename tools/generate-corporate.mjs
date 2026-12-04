@@ -1,0 +1,236 @@
+import { writeFileSync } from "node:fs";
+import { group, businessLines, navigation, mediaItems, legacyPaths } from "./corporate-content.mjs";
+
+const root = new URL("../", import.meta.url);
+const escape = value => String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
+const externalAttrs = ' target="_blank" rel="noopener noreferrer"';
+const arrow = external => '<span class="arrow" aria-hidden="true">' + (external ? "↗" : "→") + '</span>';
+const textLink = (destination, label, external = false) =>
+  '<a class="text-link" href="' + escape(destination) + '"' + (external ? externalAttrs : "") +
+  '>' + escape(label) + " " + arrow(external) + "</a>";
+
+function navLinks(active) {
+  return navigation.map(item => '<a href="' + item.path + '"' +
+    (item.key === active ? ' aria-current="page"' : "") + ">" + escape(item.label) + "</a>").join("\n      ");
+}
+
+function header(active) {
+  return `<header>
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Pegasus Lenders Group home">
+        <img src="${group.mark}" alt="" width="38" height="33">
+        <span class="brand-text"><span class="brand-name">Pegasus</span><span class="brand-sub">Lenders Group LLC</span></span>
+      </a>
+      <nav class="primary" aria-label="Corporate navigation">${navLinks(active)}</nav>
+      <a class="network-link" href="https://pegasuscapitalnetwork.com/"${externalAttrs}>Capital Network ${arrow(true)}</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav class="mobile-links" aria-label="Mobile corporate navigation">${navLinks(active)}<a href="https://pegasuscapitalnetwork.com/"${externalAttrs}>Capital Network ${arrow(true)}</a></nav>
+      </details>
+    </div>
+  </header>`;
+}
+
+function footer() {
+  return `<footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="footer-name">© ${new Date().getFullYear()} ${escape(group.name)}</span>
+      <nav class="footer-nav" aria-label="Legal and corporate links">
+        <a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclosures">Disclosures</a>
+      </nav>
+    </div>
+  </footer>`;
+}
+
+function layout(page) {
+  const title = page.key === "home" ? group.name : page.title + " | " + group.shortName;
+  const canonical = group.domain + page.path;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": group.domain + "/#organization",
+    name: group.name,
+    url: group.domain + "/",
+    logo: group.domain + group.mark,
+    email: group.email,
+    description: group.overview
+  };
+  const robots = ["deploy-preview", "branch-deploy"].includes(process.env.CONTEXT) ? "noindex,nofollow" : "index,follow";
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escape(title)}</title>
+  <meta name="description" content="${escape(page.description)}">
+  <meta name="robots" content="${robots}">
+  <link rel="canonical" href="${canonical}">
+  <link rel="sitemap" type="application/xml" href="${group.domain}/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${escape(group.shortName)}">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(page.description)}">
+  <meta property="og:url" content="${canonical}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="${escape(title)}">
+  <meta name="twitter:description" content="${escape(page.description)}">
+  <link rel="icon" href="${group.mark}" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/corporate.css?v=1">
+  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  ${header(page.active || page.key)}
+  <main id="main" tabindex="-1">
+    <section class="page${page.key === "home" ? " home" : ""}" aria-labelledby="page-title">
+      <div class="wrap">${page.body}</div>
+    </section>
+  </main>
+  ${footer()}
+</body>
+</html>
+`;
+}
+
+function heading(label, title, lead) {
+  return `<div class="inner-head">
+    <p class="eyebrow">${escape(label)}</p>
+    <h1 id="page-title">${escape(title)}</h1>
+    <p class="lead">${escape(lead)}</p>
+  </div>`;
+}
+
+function contentGrid(label, content, extraClass = "") {
+  return `<div class="content-grid${extraClass ? " " + extraClass : ""}"><p class="side-label">${escape(label)}</p><div>${content}</div></div>`;
+}
+const prose = inner => '<div class="prose">' + inner + "</div>";
+const paragraph = content => "<p>" + escape(content) + "</p>";
+
+const homeRows = businessLines.map(b => `<li><a href="${escape(b.destination)}"${b.external ? externalAttrs : ""}>
+      <span class="business-name">${escape(b.name)}</span>
+      <span class="business-type">${escape(b.focus)}</span>${arrow(b.external)}
+    </a></li>`).join("\n      ");
+
+const businessDetails = businessLines.map(b => `<article class="business-detail">
+      <h2>${escape(b.name)}</h2><p>${escape(b.description)}</p>${textLink(b.destination, b.label, b.external)}
+    </article>`).join("\n");
+
+const newsIndex = `<ul class="news-index">${mediaItems.map(m => `<li><a href="${escape(m.destination)}"${externalAttrs}>
+      <span class="news-type">${escape(m.type)}</span><span class="news-title">${escape(m.title)}</span>${arrow(true)}
+    </a></li>`).join("")}</ul>`;
+
+const pages = [
+  {
+    key: "home", file: "index.html", path: "/", title: group.shortName, description: group.overview,
+    body: `<div class="hero">
+      <p class="eyebrow">Corporate overview</p>
+      <h1 id="page-title">${escape(group.shortName)}</h1>
+      <p class="lead">${escape(group.overview)}</p>
+    </div>
+    <div class="group-list">
+      <h2>Our businesses</h2>
+      <div><ul class="business-rows">${homeRows}</ul><div class="all-businesses">${textLink("/businesses", "View our businesses")}</div></div>
+    </div>`
+  },
+  {
+    key: "about", file: "about.html", path: "/about", title: "The Group",
+    description: "The corporate overview, purpose and principles of Pegasus Lenders Group LLC.",
+    body: heading(group.name, "The Group", "A shared long-term direction. Distinct operating businesses.") +
+      contentGrid("Our approach", prose(
+        paragraph("Pegasus Lenders Group is the corporate center of a developing ecosystem of business networks, real estate capital and emerging financial platforms.") +
+        paragraph("Our purpose is to build enduring businesses through professional expertise, disciplined decision-making and meaningful commercial relationships.") +
+        '<ul class="plain-list"><li>Long-term value creation</li><li>Clear roles and accountability</li><li>Independent judgment and collaboration</li></ul>'
+      ))
+  },
+  {
+    key: "businesses", file: "businesses.html", path: "/businesses", title: "Businesses",
+    description: "Explore the Pegasus business lines, their focus and official platforms.",
+    body: heading("Our operations", "Businesses", "Each initiative has its own focus, while contributing to the broader Pegasus vision.") +
+      contentGrid("Business lines", businessDetails)
+  },
+  {
+    key: "direct-lending", file: "direct-lending.html", path: "/direct-lending", title: "Pegasus Direct Lending", active: "businesses",
+    description: "An overview of Pegasus Direct Lending, a developing private real estate credit initiative.",
+    body: heading("Businesses / Private real estate credit", "Pegasus Direct Lending", "A developing private real estate credit business.") +
+      contentGrid("Business overview", prose(
+        paragraph("The initiative is being developed around real estate finance, development experience and long-term capital relationships.") +
+        paragraph("Current business-purpose financing inquiries and lender criteria are handled through the existing Pegasus capital-relationship desk.") +
+        "<p>" + textLink("/financing-scenarios", "Financing inquiries") + "</p>" +
+        "<p>" + textLink("/capital-providers", "Capital provider inquiries") + "</p>" +
+        '<p class="detail-note">No investment offering or loan commitment is made through this page.</p>'
+      ))
+  },
+  {
+    key: "leadership", file: "leadership.html", path: "/leadership", title: "Leadership",
+    description: "Leadership and founding experience at Pegasus Lenders Group LLC.",
+    body: heading("Leadership", "Leadership", "The ambition to create an institution that extends beyond any individual project.") +
+      contentGrid("Founder", prose(
+        '<div class="profile-head"><strong>Anatoliy Kanevsky</strong><span>Founder, Pegasus Lenders Group LLC</span></div>' +
+        paragraph("His background combines mortgage finance, real estate development and practical experience across market cycles.") +
+        paragraph("Pegasus reflects a long-term commitment to building businesses around integrity, knowledge, accountability and collaboration.")
+      ))
+  },
+  {
+    key: "insights", file: "insights.html", path: "/insights", title: "Insights",
+    description: "Public perspectives, videos and network publications from Pegasus.",
+    body: heading("Pegasus Perspectives", "Insights", "Perspectives on capital, business, technology and the real economy.") +
+      contentGrid("Media and publications", newsIndex)
+  },
+  {
+    key: "partnerships", file: "partnerships.html", path: "/partnerships", title: "Partnerships",
+    description: "Strategic and professional collaboration with Pegasus Lenders Group.",
+    body: heading("Working with Pegasus", "Partnerships", "For professionals who want to build lasting business relationships.") +
+      contentGrid("Collaboration", prose(
+        paragraph("We welcome conversations with experienced professionals and organizations that bring expertise, independent thinking and a long-term perspective.") +
+        paragraph("Every relationship begins with a substantive discussion about what we can build together, with clearly defined roles and transparent terms.") +
+        textLink("/contact", "Contact the group")
+      ))
+  },
+  {
+    key: "contact", file: "contact.html", path: "/contact", title: "Contact",
+    description: "Corporate and strategic partnership inquiries for Pegasus Lenders Group LLC.",
+    body: heading(group.name, "Contact", "Corporate and strategic partnership inquiries.") +
+      contentGrid("Corporate inquiries", prose('<p><a class="contact-email" href="mailto:' + escape(group.email) + '">' + escape(group.email) + "</a></p>"))
+  }
+];
+
+for (const page of pages) writeFileSync(new URL(page.file, root), layout(page));
+
+const paths = [
+  ...pages.map(p => ({ path: p.path, lastmod: group.lastUpdated })),
+  ...legacyPaths.map(path => ({ path, lastmod: "2026-11-02" }))
+];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p =>
+  "  <url><loc>" + group.domain + p.path + "</loc><lastmod>" + p.lastmod + "</lastmod><changefreq>" +
+  (p.path === "/" || p.path === "/insights" ? "weekly" : "monthly") + "</changefreq></url>"
+).join("\n")}\n</urlset>\n`;
+writeFileSync(new URL("sitemap.xml", root), sitemap);
+
+const machineReadable = `# Pegasus Lenders Group LLC
+
+> ${group.overview}
+
+## Corporate pages
+${navigation.map(n => "- " + group.domain + n.path + " — " + n.label).join("\n")}
+
+## Business lines
+${businessLines.map(b => "- " + b.name + " — " + b.focus + " — " + (b.external ? b.destination : group.domain + b.destination)).join("\n")}
+Pegasus Direct Lending is a developing initiative; it is not represented as an active investment offering.
+
+## Existing capital relationships
+- ${group.domain}/capital-providers — lenders and capital providers publish criteria
+- ${group.domain}/financing-scenarios — sponsors and borrowers submit defined scenarios
+- ${group.domain}/credit-criteria — screening factors
+- ${group.domain}/how-it-works — direct human-led process
+- ${group.domain}/development-experience — selected development experience, not a loan track record
+- ${group.domain}/disclosures — legal and regulatory boundaries
+
+The corporate website does not accept investments, loan commitments, sensitive documents or payments. No financing, matching, investment return or closing is guaranteed.
+`;
+writeFileSync(new URL("llms.txt", root), machineReadable);
+console.log("Generated " + pages.length + " corporate pages, sitemap and llms.txt.");
