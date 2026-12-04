@@ -81,7 +81,7 @@ function layout(page) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/corporate.css?v=2">
+  <link rel="stylesheet" href="/corporate.css?v=3">
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script>
 </head>
 <body>
@@ -134,7 +134,7 @@ const pages = [
       <p class="lead">${escape(group.overview)}</p>
     </div>
     <div class="group-list">
-      <h2>Our businesses</h2>
+      <div class="group-intro"><h2>Our businesses</h2><p>A shared long-term direction. Distinct business lines.</p>${textLink("/about", "About the group")}</div>
       <div><ul class="business-rows">${homeRows}</ul><div class="all-businesses">${textLink("/businesses", "View our businesses")}</div></div>
     </div>`
   },

@@ -24,6 +24,7 @@ The corporate design is deliberately restrained and consistent with the Pegasus 
 - Use `corporate.css` and the existing Pegasus corporate mark, not a different design on each page.
 - Maintain the stable corporate navigation: The Group, Businesses, Leadership, Insights, Partnerships, Contact.
 - No property photos, property addresses, stock imagery, decorative animation, colorful marketing cards, hero banners, fake statistics or unnecessary visual elements on the corporate front.
+- The approved homepage-only original Pegasus flight watermark is the sole decorative brand artwork; keep it subdued and static.
 - No new product application interfaces on the corporate front. The homepage represents the group, not a loan or investment sales funnel.
 
 Update `tools/corporate-content.mjs` and `tools/generate-corporate.mjs`; regenerate the HTML using `node tools/generate-corporate.mjs` and run `node tools/check-corporate.mjs`. Do not independently hand-edit duplicate generated navigation or business lists.
