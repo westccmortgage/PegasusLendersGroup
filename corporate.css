@@ -50,8 +50,8 @@ body::before{
 .page.home::before{
   content:"";position:absolute;top:0;right:0;z-index:-1;pointer-events:none;
   width:min(1450px,85vw);height:clamp(330px,34vw,480px);
-  background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.70) 27%,rgba(255,255,255,.13) 74%,rgba(255,255,255,.04) 100%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 33%),url("/assets/corporate-architecture-v1.webp") right top/cover no-repeat;
-  opacity:.62;
+  background:linear-gradient(90deg,#fff 0%,#fff 27%,rgba(255,255,255,.76) 52%,rgba(255,255,255,.20) 78%,rgba(255,255,255,.04) 100%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 33%),url("/assets/corporate-architecture-v1.webp") right top/cover no-repeat;
+  opacity:.48;
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);
   mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%);
 }
