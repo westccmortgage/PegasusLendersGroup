@@ -108,6 +108,18 @@ body::before{
 .footer-nav{display:flex;gap:23px;flex-wrap:wrap;font-size:12px}
 .footer-nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
+/* Wide monitors: keep the architectural study attached to the content grid.
+   Its intrinsic 3:1 proportions are retained, instead of filling the browser edge. */
+@media(min-width:1600px){
+  .page.home{padding-block-start:clamp(100px,6.5vw,116px)}
+  .home .hero{padding-bottom:80px}
+  .page.home::before{
+    top:14px;right:calc((100vw - 1400px)/2);width:1160px;height:auto;aspect-ratio:3/1;
+    background-image:linear-gradient(90deg,#fff 0%,#fff 25%,rgba(255,255,255,.76) 52%,rgba(255,255,255,.20) 78%,rgba(255,255,255,.25) 92%,#fff 100%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 33%),url("/assets/corporate-architecture-v1.webp");
+    background-size:100% 100%,100% 100%,contain;
+    background-position:center,center,right top;background-repeat:no-repeat;
+  }
+}
 @media(max-width:1040px){
   .header-inner{gap:20px}.brand img{width:35px}.brand-name{font-size:18px;}.brand-sub{font-size:9px}
   nav.primary{gap:19px}nav.primary a,.network-link{font-size:12px}.network-link{display:none}
