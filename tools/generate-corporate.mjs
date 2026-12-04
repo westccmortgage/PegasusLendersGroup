@@ -6,7 +6,8 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
 const externalAttrs = ' target="_blank" rel="noopener noreferrer"';
-const arrow = external => '<span class="arrow" aria-hidden="true">' + (external ? "↗" : "→") + '</span>';
+const arrow = external => '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="' +
+  (external ? "M4 12L12 4M6 4h6v6" : "M3 8h10M9 4l4 4-4 4") + '"/></svg>';
 const textLink = (destination, label, external = false) =>
   '<a class="text-link" href="' + escape(destination) + '"' + (external ? externalAttrs : "") +
   '>' + escape(label) + " " + arrow(external) + "</a>";

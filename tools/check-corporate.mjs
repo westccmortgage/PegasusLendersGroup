@@ -27,6 +27,7 @@ for (const [i, file] of files.entries()) {
   assert(html.includes('href="/corporate.css?v=1"'), file + ": missing corporate CSS");
   assert(html.includes("<details class=\"mobile-nav\">"), file + ": missing native mobile navigation");
   assert(html.includes("id=\"main\""), file + ": missing accessible main");
+  assert(!/[↗→]/.test(html), file + ": use font-independent link icons");
   assert(!/Hollyline|Sky Lane|3802 Hollyline|12275 Sky Lane|<form\b|<iframe\b/i.test(html), file + ": unexpected project or application content");
   assert.equal((html.match(/<img\b/g) || []).length, 1, file + ": brand mark must be the only image");
   for (const nav of navigation) assert(html.includes('href="' + nav.path + '"'), file + ": missing navigation " + nav.path);

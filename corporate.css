@@ -26,9 +26,9 @@ nav.primary{display:flex;align-self:stretch;align-items:center;gap:clamp(18px,2.
 nav.primary a{font-size:13px;font-weight:550;line-height:1.2;white-space:nowrap;color:#56626e;position:relative;display:flex;align-items:center;height:100%}
 nav.primary a:hover,nav.primary a[aria-current="page"]{color:var(--ink)}
 nav.primary a[aria-current="page"]::after{content:"";height:2px;background:var(--navy);position:absolute;bottom:0;left:0;right:0}
-.network-link{font-size:13px;white-space:nowrap;font-weight:650;color:var(--navy);flex:none}
+.network-link{display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap;font-weight:650;color:var(--navy);flex:none}
 .network-link:hover{text-decoration:underline;text-underline-offset:4px}
-.arrow{display:inline-block;color:#49637a;font-size:16px;font-weight:400;line-height:1}
+.arrow{display:inline-block;width:15px;height:15px;flex:none;color:#49637a;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}
 .mobile-nav{display:none}
 .mobile-nav summary{list-style:none;color:var(--ink);font-size:13px;font-weight:650;cursor:pointer;padding:10px 0 10px 12px}
 .mobile-nav summary::-webkit-details-marker{display:none}
@@ -50,7 +50,7 @@ h1{font-size:clamp(43px,5.1vw,72px);font-weight:750;line-height:1.04;letter-spac
 .business-rows li>a:hover .business-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .business-name{font-size:17px;line-height:1.32;font-weight:650;letter-spacing:-.022em;color:var(--ink)}
 .business-type{font-size:14px;color:var(--muted);line-height:1.5}
-.business-rows .arrow{text-align:right}
+.business-rows .arrow,.news-index .arrow{justify-self:end}
 .text-link{font-size:14px;line-height:1.5;font-weight:600;color:var(--navy);display:inline-flex;align-items:center;gap:9px}
 .text-link:hover{text-decoration:underline;text-underline-offset:4px}
 .home .all-businesses{margin-top:23px;display:flex;justify-content:flex-end}
