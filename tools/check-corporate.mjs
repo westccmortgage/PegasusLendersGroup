@@ -2,14 +2,14 @@ import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
-import { group, businessLines, navigation, mediaItems, legacyPaths } from "./corporate-content.mjs";
+import { group, businessLines, navigation, mediaItems, legacyPaths, editorialArticles } from "./corporate-content.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = path => readFileSync(resolve(root, path), "utf8");
 const exists = path => existsSync(resolve(root, path));
-const routes = ["/", ...navigation.map(n => n.path), "/direct-lending"];
+const routes = ["/", ...navigation.map(n => n.path), "/direct-lending", ...editorialArticles.map(a => "/insights/" + a.slug)];
 const files = routes.map(route => route === "/" ? "index.html" : route.slice(1) + ".html");
-assert.equal(new Set(routes).size, 8);
+assert.equal(new Set(routes).size, 8 + editorialArticles.length);
 assert(exists(group.mark.slice(1)), "Corporate brand mark missing");
 assert(exists("corporate.css"), "Corporate CSS missing");
 assert(exists("assets/pegasus-corporate-watermark-v1.png"), "Original modern Pegasus watermark missing");
@@ -51,10 +51,14 @@ for (const business of businessLines) {
 }
 const insights = read("insights.html");
 for (const item of mediaItems) assert(insights.includes(item.destination.replace(/&/g, "&amp;")), "Media destination missing");
+for (const a of editorialArticles) {
+  assert(insights.includes('href="/insights/' + a.slug + '"'), "Editorial link missing");
+  assert(read("insights/" + a.slug + ".html").includes(a.title), "Editorial page missing");
+}
 const sitemap = read("sitemap.xml");
 for (const route of [...routes, ...legacyPaths]) assert(sitemap.includes("<loc>" + group.domain + route + "</loc>"), "Sitemap route missing: " + route);
 assert.equal((sitemap.match(/<loc>/g) || []).length, routes.length + legacyPaths.length, "Unexpected duplicate or missing sitemap URLs");
 assert(read("capital-providers.html").includes('name="capital-provider-criteria"'), "Legacy lender form missing");
 assert(read("financing-scenarios.html").includes('name="financing-scenario"'), "Legacy borrower form missing");
 for (const route of legacyPaths) assert(exists(route.slice(1) + ".html"), "Legacy route missing");
-console.log("PASS: 8 corporate pages, shared brand/design/navigation, canonical URLs, media links, sitemap, and preserved legacy routes/forms.");
+console.log("PASS: " + routes.length + " corporate pages, shared brand/design/navigation, canonical URLs, editorial/media links, sitemap, and preserved legacy routes/forms.");

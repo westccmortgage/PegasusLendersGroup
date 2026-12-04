@@ -1,5 +1,5 @@
-import { writeFileSync } from "node:fs";
-import { group, businessLines, navigation, mediaItems, legacyPaths } from "./corporate-content.mjs";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { group, businessLines, navigation, mediaItems, legacyPaths, principles, partnershipAreas, editorialArticles } from "./corporate-content.mjs";
 
 const root = new URL("../", import.meta.url);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
@@ -121,9 +121,16 @@ const businessDetails = businessLines.map(b => `<article class="business-detail"
       <h2>${escape(b.name)}</h2><p>${escape(b.description)}</p>${textLink(b.destination, b.label, b.external)}
     </article>`).join("\n");
 
-const newsIndex = `<ul class="news-index">${mediaItems.map(m => `<li><a href="${escape(m.destination)}"${externalAttrs}>
+const articlePath = article => "/insights/" + article.slug;
+const editorialRows = editorialArticles.map(article => `<li><a href="${escape(articlePath(article))}">
+      <span class="news-type">Perspective</span><span class="news-title">${escape(article.title)}</span>${arrow(false)}
+    </a></li>`);
+const mediaRows = mediaItems.map(m => `<li><a href="${escape(m.destination)}"${externalAttrs}>
       <span class="news-type">${escape(m.type)}</span><span class="news-title">${escape(m.title)}</span>${arrow(true)}
-    </a></li>`).join("")}</ul>`;
+    </a></li>`);
+const newsIndex = `<ul class="news-index">${[...editorialRows, ...mediaRows].join("")}</ul>`;
+const principleList = '<ul class="plain-list">' + principles.map(p => `<li><h3>${escape(p.title)}</h3><p style="font-weight:400;color:var(--body);font-size:15px;line-height:1.65">${escape(p.explanation)}</p></li>`).join("") + "</ul>";
+const partnerList = '<ul class="plain-list">' + partnershipAreas.map(area => "<li>" + escape(area) + "</li>").join("") + "</ul>";
 
 const pages = [
   {
@@ -143,9 +150,11 @@ const pages = [
     description: "The corporate overview, purpose and principles of Pegasus Lenders Group LLC.",
     body: heading(group.name, "The Group", "A shared long-term direction. Distinct operating businesses.") +
       contentGrid("Our approach", prose(
-        paragraph("Pegasus Lenders Group is the corporate center of a developing ecosystem of business networks, real estate capital and emerging financial platforms.") +
-        paragraph("Our purpose is to build enduring businesses through professional expertise, disciplined decision-making and meaningful commercial relationships.") +
-        '<ul class="plain-list"><li>Long-term value creation</li><li>Clear roles and accountability</li><li>Independent judgment and collaboration</li></ul>'
+        paragraph("Pegasus Lenders Group is the corporate center of a developing ecosystem of business networks, real estate capital and financial platforms. Our purpose is to build enduring businesses through professional expertise, disciplined decision-making and meaningful commercial relationships.") +
+        '<h2>How we are organized</h2>' +
+        paragraph("Each business line has a defined role and public destination. The group provides a common direction while respecting the distinct functions, actual capabilities and responsibilities of its operating platforms.") +
+        '<h2>Our principles</h2>' + principleList +
+        '<p style="margin-top:22px">' + textLink("/businesses", "Explore our businesses") + "</p>"
       ))
   },
   {
@@ -172,8 +181,10 @@ const pages = [
     body: heading("Leadership", "Leadership", "The ambition to create an institution that extends beyond any individual project.") +
       contentGrid("Founder", prose(
         '<div class="profile-head"><strong>Anatoliy Kanevsky</strong><span>Founder, Pegasus Lenders Group LLC</span></div>' +
-        paragraph("His background combines mortgage finance, real estate development and practical experience across market cycles.") +
-        paragraph("Pegasus reflects a long-term commitment to building businesses around integrity, knowledge, accountability and collaboration.")
+        paragraph("Anatoliy Kanevsky brings more than two decades of experience across mortgage finance and real estate development. His professional perspective is informed by practical work, changing market cycles and the responsibilities that come with building real businesses.") +
+        '<h2>Founder’s perspective</h2>' +
+        paragraph("Pegasus is being developed from a conviction that enduring businesses are built through sound judgment, integrity and genuine professional relationships. Its long-term direction is to bring together people who contribute their expertise, independent thinking and willingness to take responsibility.") +
+        paragraph("The aim is to build a structure that can create lasting value beyond any single transaction, project or individual.")
       ))
   },
   {
@@ -187,8 +198,9 @@ const pages = [
     description: "Strategic and professional collaboration with Pegasus Lenders Group.",
     body: heading("Working with Pegasus", "Partnerships", "For professionals who want to build lasting business relationships.") +
       contentGrid("Collaboration", prose(
-        paragraph("We welcome conversations with experienced professionals and organizations that bring expertise, independent thinking and a long-term perspective.") +
-        paragraph("Every relationship begins with a substantive discussion about what we can build together, with clearly defined roles and transparent terms.") +
+        paragraph("We welcome experienced professionals and organizations that want to contribute to the development of long-term businesses. We value knowledge, independent thinking, existing professional relationships and the ability to execute.") +
+        '<h2>Areas of collaboration</h2>' + partnerList +
+        '<p style="margin-top:22px">' + escape("Every relationship begins with a substantive discussion about the opportunity, the contribution of each party and the responsibilities involved. Any commercial arrangements are subject to appropriate written agreements and applicable requirements.") + "</p>" +
         textLink("/contact", "Contact the group")
       ))
   },
@@ -200,10 +212,24 @@ const pages = [
   }
 ];
 
+for (const article of editorialArticles) {
+  pages.push({
+    key: "insight-" + article.slug,
+    file: "insights/" + article.slug + ".html",
+    path: articlePath(article),
+    title: article.title, active: "insights", description: article.summary, lastmod: article.date,
+    body: heading("Pegasus Perspectives", article.title, article.summary) +
+      contentGrid(article.category + " · " + article.dateLabel, prose(
+        article.paragraphs.map(paragraph).join("") +
+        '<p style="margin-top:24px">' + textLink("/insights", "Back to insights") + "</p>"
+      ))
+  });
+}
+mkdirSync(new URL("insights/", root), { recursive: true });
 for (const page of pages) writeFileSync(new URL(page.file, root), layout(page));
 
 const paths = [
-  ...pages.map(p => ({ path: p.path, lastmod: group.lastUpdated })),
+  ...pages.map(p => ({ path: p.path, lastmod: p.lastmod || group.lastUpdated })),
   ...legacyPaths.map(path => ({ path, lastmod: "2026-11-02" }))
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p =>
@@ -222,6 +248,9 @@ ${navigation.map(n => "- " + group.domain + n.path + " — " + n.label).join("\n
 ## Business lines
 ${businessLines.map(b => "- " + b.name + " — " + b.focus + " — " + (b.external ? b.destination : group.domain + b.destination)).join("\n")}
 Pegasus Direct Lending is a developing initiative; it is not represented as an active investment offering.
+
+## Pegasus Perspectives
+${editorialArticles.map(a => "- " + group.domain + articlePath(a) + " — " + a.title).join("\n")}
 
 ## Existing capital relationships
 - ${group.domain}/capital-providers — lenders and capital providers publish criteria

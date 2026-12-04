@@ -7,7 +7,7 @@ The corporate website represents the group and its business lines. It is separat
 ## Corporate front — v1
 
 - **Design system:** `corporate.css` — white/off-white, restrained navy and graphite, Inter typography, generous spacing, fine rules. No decorative animation, property imagery or marketing card layouts. Each corporate page uses one subdued watermark of the original modern Pegasus emblem. The homepage has a single near-white illustrative architectural background; it does not depict a specific group asset.
-- **Corporate content:** `tools/corporate-content.mjs` — the approved public identity, business lines, navigation and verified media destinations. Update the public business registry here; do not duplicate it across pages.
+- **Corporate content:** `tools/corporate-content.mjs` — the approved public identity, business lines, navigation, editorial articles and verified media destinations. Update the public business registry here; do not duplicate it across pages.
 - **Generator:** `tools/generate-corporate.mjs` — generates all corporate pages plus sitemap and machine-readable public information. The HTML is committed for static hosting; no runtime framework or client-side router is required.
 - **Brand:** `assets/pegasus-corporate-mark-v1.png` is the existing Pegasus brand mark, optimized for the corporate header.
 
@@ -21,6 +21,7 @@ The corporate website represents the group and its business lines. It is separat
 | `/direct-lending` | Overview of the developing private credit initiative |
 | `/leadership` | Real leadership and founding experience |
 | `/insights` | Verified media and publications |
+| `/insights/building-for-the-long-term` | First corporate editorial perspective |
 | `/partnerships` | Professional collaboration |
 | `/contact` | Corporate inquiries |
 
@@ -47,6 +48,8 @@ To regenerate the complete existing site, including its legacy workflow pages:
 node tools/generate-site.mjs
 node tools/check-corporate.mjs
 ```
+
+The editorial article registry is in `tools/corporate-content.mjs`. Add reviewed, factual articles there; the generator creates their pages, listing and sitemap entries. Keep the homepage layout unchanged.
 
 The full generator runs the corporate generation last. The static site remains deployed from the repository root; no change to the existing Netlify build configuration is required.
 

@@ -44,4 +44,5 @@ Required legal pages remain Privacy, Terms and Disclosures. The corporate conten
 - Corporate pages should not alter the existing capital-provider or financing-scenario forms, their processing, existing redirects, authentication, databases, environment variables, or internal administration.
 - New corporate pages have canonical URLs, unique titles and descriptions, shared navigation, and verified destinations.
 - Keep the sitemap and public descriptions synchronized by the generator.
+- Expand editorial content through Insights and its article registry; do not clutter the approved homepage or change the visual foundation to accommodate new articles.
 - Test desktop/mobile behavior, accessibility, links, and the existing workflow routes before release.
