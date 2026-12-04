@@ -6,7 +6,7 @@ The corporate website represents the group and its business lines. It is separat
 
 ## Corporate front — v1
 
-- **Design system:** `corporate.css` — white/off-white, restrained navy and graphite, Inter typography, generous spacing, fine rules. No decorative animation, property imagery or marketing card layouts. Each corporate page uses one subdued watermark of the original modern Pegasus emblem.
+- **Design system:** `corporate.css` — white/off-white, restrained navy and graphite, Inter typography, generous spacing, fine rules. No decorative animation, property imagery or marketing card layouts. Each corporate page uses one subdued watermark of the original modern Pegasus emblem. The homepage has a single near-white illustrative architectural background; it does not depict a specific group asset.
 - **Corporate content:** `tools/corporate-content.mjs` — the approved public identity, business lines, navigation and verified media destinations. Update the public business registry here; do not duplicate it across pages.
 - **Generator:** `tools/generate-corporate.mjs` — generates all corporate pages plus sitemap and machine-readable public information. The HTML is committed for static hosting; no runtime framework or client-side router is required.
 - **Brand:** `assets/pegasus-corporate-mark-v1.png` is the existing Pegasus brand mark, optimized for the corporate header.

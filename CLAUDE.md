@@ -24,7 +24,7 @@ The corporate design is deliberately restrained and consistent with the Pegasus 
 - Use `corporate.css` and the existing Pegasus corporate mark, not a different design on each page.
 - Maintain the stable corporate navigation: The Group, Businesses, Leadership, Insights, Partnerships, Contact.
 - No property photos, property addresses, stock imagery, decorative animation, colorful marketing cards, hero banners, fake statistics or unnecessary visual elements on the corporate front.
-- The approved original modern Pegasus emblem is the sole decorative brand watermark; use a subdued background treatment and no alternative illustrations.
+- The approved original modern Pegasus emblem is the sole decorative brand watermark. The homepage may also use its approved, near-white illustrative architecture background. Do not present it as an actual property or portfolio; no other decorative imagery.
 - No new product application interfaces on the corporate front. The homepage represents the group, not a loan or investment sales funnel.
 
 Update `tools/corporate-content.mjs` and `tools/generate-corporate.mjs`; regenerate the HTML using `node tools/generate-corporate.mjs` and run `node tools/check-corporate.mjs`. Do not independently hand-edit duplicate generated navigation or business lists.

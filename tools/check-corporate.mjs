@@ -16,8 +16,9 @@ assert(exists("assets/pegasus-corporate-watermark-v1.png"), "Original modern Peg
 const css = read("corporate.css");
 assert(css.includes("--ink:#111e2d") && css.includes("--white:#fff"), "Design tokens changed");
 assert(css.includes(".mobile-nav[open] .mobile-links"), "Responsive navigation missing");
-assert(css.includes(".corporate-inner::before"), "Interior page watermark missing");
-assert(css.includes(".home .hero::after") && css.includes("pegasus-corporate-watermark-v1.png"), "Homepage brand artwork missing");
+assert(css.includes("body::before"), "Original Pegasus watermark missing");
+assert(css.includes("body::before") && css.includes("pegasus-corporate-watermark-v1.png"), "Original Pegasus mark missing");
+assert(exists("assets/corporate-architecture-v1.webp") && css.includes(".page.home::before"), "Homepage architecture background missing");
 
 const titles = new Set();
 for (const [i, file] of files.entries()) {
@@ -27,7 +28,7 @@ for (const [i, file] of files.entries()) {
   assert(title && !titles.has(title), file + ": missing or duplicate title");
   titles.add(title);
   assert(html.includes('rel="canonical" href="' + group.domain + routes[i] + '"'), file + ": canonical mismatch");
-  assert(html.includes('href="/corporate.css?v=4"'), file + ": missing corporate CSS");
+  assert(html.includes('href="/corporate.css?v=5"'), file + ": missing corporate CSS");
   assert(html.includes("<details class=\"mobile-nav\">"), file + ": missing native mobile navigation");
   assert(html.includes("id=\"main\""), file + ": missing accessible main");
   assert(!/[↗→]/.test(html), file + ": use font-independent link icons");
