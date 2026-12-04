@@ -81,7 +81,7 @@ function layout(page) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/corporate.css?v=7">
+  <link rel="stylesheet" href="/corporate.css?v=8">
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script>
 </head>
 <body class="${page.key === "home" ? "corporate-home" : "corporate-inner"}">
