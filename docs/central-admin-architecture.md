@@ -1,92 +1,39 @@
-# Pegasus Lenders Group — Central Administration Architecture
+# Pegasus Lenders Group — Group Administration Structure
 
-**Status:** Architecture proposal, on branch `codex/central-admin-architecture`  
-**Purpose:** Establish Pegasus Lenders Group (PLG) as the corporate administration center for the Pegasus group while keeping each operating site and its data boundaries explicit.
+**Status:** Working direction confirmed by the owner on 2026-12-04.  
+**Purpose:** Keep the existing Pegasus Capital Network admin in place, make it reachable from the Pegasus Lenders Group corporate website, and map the administration needs of the other group websites without moving or duplicating the current PCN console.
 
-## Direction
+## Confirmed structure
 
-- **Pegasus Lenders Group LLC** is the corporate and administrative center.
-- **Pegasus Capital Network (PCN)** is the group’s principal capital network and a major operating product within the group.
-- Other websites and business lines remain distinct products. PLG administration provides governed access and oversight; it does not imply that PLG is the legal operator, lender, broker, issuer, or data controller for every product.
-- The admin application should live at a dedicated PLG-controlled address, proposed: `admin.pegasuslendersgroup.com`. Keep it separate from the public marketing pages and deploy it as its own protected application.
+- **Pegasus Lenders Group LLC** is the corporate entity and corporate-facing website for the group.
+- **Pegasus Capital Network (PCN)** remains the principal capital network and retains its existing admin application and its current network functions.
+- The PLG corporate website can provide an **Admin / Team sign-in** link that takes an authorized user to the existing PCN admin location. The destination must be verified against the live admin route before adding the link.
+- Each other website may have its own administrative tools. First map those tools and their current sign-in paths; then add clear links or purpose-built modules where they belong.
+- The goal is convenient access from the corporate site, not a second copy of the PCN admin or an immediate migration of existing systems.
 
-## Admin information architecture
+## What this means in practice
 
-Initial navigation:
+The corporate website can serve as the group’s front door and navigation point. It does not need to contain copies of every admin feature. Selecting a link opens the existing product’s admin location, where that product’s existing sign-in and permissions continue to apply.
 
-1. **Overview** — operational status and counts from connected systems, with source and last-updated time.
-2. **Sites & Products** — product directory, URL, technical owner, legal operator, data location, and connection status.
-3. **People & Access** — named users, group role, product scope, status, and last access.
-4. **Capital Network** — PCN records and workflows, exposed only through an explicit PCN integration.
-5. **Lending & Project Operations** — product-specific records shown only where access and operator responsibilities are documented.
-6. **Content & Opportunities** — content workflow and opportunity status, without an investment checkout flow.
-7. **Compliance & Records** — policies, approvals, disclosures, and evidence with version history.
-8. **Audit Log** — actor, action, product, record reference, time, and result.
-9. **Settings & Integrations** — product connections and service health; secrets remain server-side.
+Do not present a link as a unified access system until authentication and permissions are deliberately designed. Do not put private records, credentials, or privileged controls on the public PLG pages.
 
-Disconnected products must be shown as **Not connected**. Do not populate cards with sample business records or present placeholder metrics as live information.
+## Work sequence
 
-## Access model
+1. **Preserve PCN admin.** Confirm its live route, login flow, and currently available functions. Leave its existing data, permissions, and application in place.
+2. **Finish the PLG corporate front.** Complete the corporate identity, page structure, and design in the separate active website workstream.
+3. **Add the doorway.** Add a discreet admin/team link on PLG that points to the verified PCN admin route. Keep the destination on PCN unless the owner later chooses a new route.
+4. **Map the other sites.** For each lending or group website, record its admin URL, hosting, authentication, functions, and responsible entity. Add links or build only the missing site-specific tools.
+5. **Plan home-server hosting.** Inventory the current hosting, DNS, TLS, backups, secrets, monitoring, and recovery needs for PCN, PLG, and the other sites. Design a staged migration plan with a rollback path. The owner’s goal is to host the group’s sites and admin systems on the home server; no move or DNS change has been made.
+6. **Unify only where useful.** After the inventory, consider whether shared navigation, identity, or cross-site controls would save work. Keep the existing PCN admin functions intact and introduce shared capabilities incrementally.
 
-Authorization is scoped by both **group role** and **product**. Being an administrator of one product does not automatically grant access to every other product.
+## Guardrails
 
-| Role | Group-wide visibility | Product access | Administrative actions |
-|---|---|---|---|
-| Group Owner | All connected product status and access assignments | Granted per product | Manage group roles and integrations; review audit history |
-| Group Administrator | Operational overview and assigned products | Explicitly granted | Manage users and routine settings within scope |
-| Product Administrator | Only assigned product | One or more assigned products | Manage that product’s users and approved workflows |
-| Operations | Assigned operational queues | Explicitly granted | Work assigned records; no role or integration changes |
-| Compliance Reviewer | Assigned records and evidence | Read-only by default | Record review outcome where a product explicitly supports it |
-| Read-only | Assigned product records | Explicitly granted | View only |
+- Do not port or copy PCN’s existing admin into the PLG website.
+- Do not replace PCN’s admin, its database, or its authentication as part of the corporate website work.
+- Do not change production domains, DNS, hosting, access controls, or databases without a separate reviewed migration plan.
+- Keep each product’s data and legal/operator responsibilities identifiable, even if the sites later share one physical server.
+- The PLG website remains a clean corporate presentation. Its job is to explain the company and give authorized team members a clear route to the relevant administration area.
 
-Every grant should identify the user, role, product scope, granting actor, timestamp, and review/expiration date. Require MFA for privileged users; log privileged actions and sensitive reads. Use server-side authorization for every protected operation. Never trust a hidden menu, client-side role flag, or browser-supplied product ID.
+## Current code work
 
-## Identity, data, and security boundaries
-
-- Treat central identity and group roles as a control plane, not as a replacement for each product’s business database.
-- Select the identity provider after confirming existing sign-in requirements, MFA support, recovery process, user lifecycle, and operating cost. Do not assume PCN’s existing Supabase Auth is already a safe group-wide identity service.
-- Keep service-role keys and product credentials in server-side secrets. The browser receives only short-lived, scoped sessions.
-- Each product integration must use a server-side adapter and pass authorization at both the admin API and the product’s own policy layer.
-- Existing PCN Supabase RLS remains authoritative until a reviewed migration proves that group roles are mapped safely. A group role alone must not bypass current product-specific RLS.
-- Preserve Private Note Capital’s separate server-guarded admin and identify its legal operator separately from PLG.
-- Record the legal operator, data owner/controller, database/project, authentication method, and integration owner for every product before enabling its records in the central panel.
-
-## Phased delivery
-
-### Phase 0 — Confirm the inventory
-Complete a product-by-product register of domains, repositories, hosting projects, databases, auth systems, legal operators, forms, and existing admin surfaces. Resolve known mismatches between Netlify project labels, served domains, and redirects before changing domains.
-
-### Phase 1 — Protected shell
-Create the separate admin application and navigation, sign-in boundary, product directory, and clear disconnected states. Do not connect business records or write operations in this phase. Verify that unauthenticated requests cannot read protected routes or APIs.
-
-### Phase 2 — Identity and access control
-Implement MFA, group roles, product-scoped grants, account lifecycle, audit events, and a privileged-access review. Threat-model account recovery and owner lockout before enabling production access.
-
-### Phase 3 — PCN read-only integration
-Connect the PCN admin in read-only mode through explicit server-side endpoints. Reconcile the current PCN authorization patterns first: some modules use `profiles.is_admin` directly while others use `is_admin_user()` or PCI-specific role helpers. Verify each module against its actual RLS policies.
-
-### Phase 4 — Product integrations
-Add products one at a time after identifying their legal operator, data boundary, authorization mechanism, and support owner. Test each adapter in a non-production environment before enabling it in the group panel.
-
-### Phase 5 — Controlled write actions
-Enable individual write actions only after their authorization, audit trail, recovery path, and product-owner responsibilities are documented. Destructive, financial, access-control, and external communications actions require explicit product-specific safeguards.
-
-## Release and domain controls
-
-- Develop on a feature branch and review via pull request and deploy preview.
-- Do not publish, merge, alter production access settings, change DNS, create paid infrastructure, or modify production databases as part of this architecture proposal.
-- Keep the existing public PLG website available while the admin application is built and validated separately.
-- Resolve the existing PCN redirect that points `pegasuslendersgroup.com` toward PCN before any domain cutover.
-
-## First implementation milestone
-
-Deliver a protected, non-production admin shell with:
-
-- PLG corporate header and product navigation;
-- a product register with verified facts and explicit “Not connected” states;
-- no business-record fixtures or fake counts;
-- server-enforced sign-in and role checks;
-- an audit event for privileged access;
-- preview deployment only, with no production domain or database connection.
-
-**Acceptance:** a signed-out visitor cannot retrieve admin content or API data; an authenticated user sees only products granted to them; no connected production product can be changed from this first milestone.
+The prior PR draft contained an unneeded standalone admin preview. That prototype has been removed in line with the owner’s clarified direction. This PR now documents the confirmed structure only; it does not change site code or production systems.
