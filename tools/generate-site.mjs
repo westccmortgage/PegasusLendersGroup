@@ -1,4 +1,5 @@
 import { writeFileSync } from "node:fs";
+import { group, organizationSchema } from "./corporate-content.mjs";
 
 const root = new URL("../", import.meta.url);
 const domain = "https://pegasuslendersgroup.com";
@@ -43,7 +44,7 @@ const pageData = {
   aapl: {
     path: "/aapl",
     title: "AAPL Capital Partner Access — Pegasus Lenders Group",
-    description: "Meet Pegasus Lenders Group at AAPL 2026 and publish your private real estate lending criteria for direct follow-up."
+    description: "AAPL 2026 follow-up: share your private real estate lending criteria for individual review."
   },
   privacy: {
     path: "/privacy",
@@ -71,18 +72,7 @@ const pageData = {
 function head(key, extraSchema = "") {
   const p = pageData[key];
   const url = `${domain}${p.path}`;
-  const organization = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${domain}/#organization`,
-    name: "Pegasus Lenders Group LLC",
-    url: domain,
-    logo: `${domain}/assets/favicon.svg`,
-    email,
-    description: pageData.home.description,
-    areaServed: "United States",
-    sameAs: ["https://pegasuscapitalnetwork.com", "https://westcoastcapitalinvestment.com", "https://californiardp.com"]
-  };
+  const organization = organizationSchema;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -99,15 +89,15 @@ function head(key, extraSchema = "") {
   <meta property="og:title" content="${p.title}" />
   <meta property="og:description" content="${p.description}" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:image" content="${domain}/public/images/projects/hollyline/hollyline-aerial.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="${domain}${group.socialImage}" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="${p.title}" />
   <meta name="twitter:description" content="${p.description}" />
-  <meta name="twitter:image" content="${domain}/public/images/projects/hollyline/hollyline-aerial.jpg" />
+  <meta name="twitter:image" content="${domain}${group.socialImage}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261102-2" />
+  <link rel="stylesheet" href="/styles.css?v=20261205" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <script type="application/ld+json">${JSON.stringify(organization)}</script>
 ${extraSchema}
@@ -136,9 +126,9 @@ function header(active = "") {
 
 function footer() {
   return `<footer class="site-footer"><div class="wrap">
-    <div class="site-footer__inner"><a class="brand" href="/">${brand()}</a><nav class="site-footer__nav" aria-label="Footer"><a href="/capital-providers">Capital Providers</a><a href="/financing-scenarios">Financing Scenarios</a><a href="/credit-criteria">Criteria</a><a href="/how-it-works">Process</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclosures">Disclosures</a></nav></div>
+    <div class="site-footer__inner"><a class="brand" href="/">${brand()}</a><nav class="site-footer__nav" aria-label="Footer"><a href="/capital-providers">Capital Providers</a><a href="/financing-scenarios">Financing Scenarios</a><a href="/credit-criteria">Criteria</a><a href="/how-it-works">Process</a><a href="/about">About</a><a href="/aapl">AAPL 2026 follow-up</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclosures">Disclosures</a></nav></div>
     <p class="site-footer__legal">Pegasus Lenders Group LLC provides a relationship and information channel for individually reviewed business-purpose real estate capital scenarios. It does not accept investments, loan commitments, sensitive financial documents, or payments through this website. No financing, investment, return, closing, or matching result is promised.</p>
-    <div class="site-footer__bottom"><span>© 2026 Pegasus Lenders Group LLC. All rights reserved.</span><a href="mailto:${email}">${email}</a></div>
+    <div class="site-footer__bottom"><span>© 2026 Pegasus Lenders Group LLC. All rights reserved.</span><a href="mailto:${email}">${email}</a><a href="tel:${group.phone}" style="margin-left:18px">${group.phoneLabel}</a></div>
   </div></footer><script src="/script.js?v=20261102"></script>`;
 }
 
@@ -206,7 +196,7 @@ const home = `${head("home", `<script type="application/ld+json">${JSON.stringif
   <section class="section ecosystem"><div class="wrap"><div class="section-head section-head--wide reveal"><p class="eyebrow">Connected, Not Blurred</p><h2>Four roles. One disciplined relationship.</h2></div><div class="ecosystem-grid reveal"><a class="ecosystem-card" href="https://pegasuscapitalnetwork.com" target="_blank" rel="noopener"><span>Network</span><h3>Pegasus Capital Network</h3><p>Voluntary profiles, criteria discovery, and member-directed introductions.</p></a><article class="ecosystem-card"><span>Private Credit</span><h3>Pegasus Lenders Group</h3><p>Lender relationships and individually reviewed real estate capital scenarios.</p></article><a class="ecosystem-card" href="https://westcoastcapitalinvestment.com" target="_blank" rel="noopener"><span>Opportunities</span><h3>West Coast Capital Investment</h3><p>Project-specific review and structuring across real estate, private credit, and select ventures.</p></a><a class="ecosystem-card" href="https://californiardp.com" target="_blank" rel="noopener"><span>Execution</span><h3>California RDP</h3><p>Development management, construction oversight, procurement, and execution.</p></a></div></div></section>
   <section class="sponsor-advantage"><div class="wrap sponsor-advantage__grid"><div class="sponsor-advantage__lead reveal"><p class="eyebrow">The Standard</p><h2>Capital follows <em>clear facts.</em></h2></div><div class="sponsor-advantage__copy reveal"><p>Every scenario begins with property, purpose, basis, leverage, timing, sponsor experience, and a credible repayment or exit pathway.</p><a href="/credit-criteria" class="text-link text-link--light">Review our criteria →</a></div></div></section>
   <section class="section experience-snapshot"><div class="wrap"><div class="experience-snapshot__head reveal"><div><p class="eyebrow">Development Experience</p><h2>Built-world judgment behind the review.</h2></div><p>Selected development and construction experience through California Residential Development Partners.</p></div><div class="experience-snapshot__projects reveal"><a href="/development-experience" class="experience-project experience-project--wide"><picture><source type="image/webp" srcset="/public/images/projects/hollyline/hollyline-aerial-960.webp 960w, /public/images/projects/hollyline/hollyline-aerial.webp 2048w" /><img src="/public/images/projects/hollyline/hollyline-aerial.jpg" width="2048" height="1150" loading="lazy" alt="Completed residence at 3802 Hollyline Avenue in Sherman Oaks" /></picture><span><b>3802 Hollyline Avenue</b><small>Completed · Sherman Oaks</small></span></a><a href="/development-experience" class="experience-project"><picture><source type="image/webp" srcset="/public/images/projects/sky-lane/sky-lane-construction-03.webp" /><img src="/public/images/projects/sky-lane/sky-lane-construction-03.jpeg" width="1152" height="1536" loading="lazy" alt="Construction progress at 12275 Sky Lane in Brentwood" /></picture><span><b>12275 Sky Lane</b><small>Under Construction · Brentwood</small></span></a></div></div></section>
-  <section class="section contact"><div class="wrap contact__grid"><div class="contact__intro reveal"><p class="eyebrow">Start With Criteria</p><h2>Build the right relationship first.</h2><p class="lede">Capital provider or defined financing scenario — choose the path that fits.</p><div class="contact__detail"><div class="contact__detail-item"><span>Email</span><a href="mailto:${email}">${email}</a></div></div></div><div class="choice-grid choice-grid--stack reveal"><a class="choice-card choice-card--light" href="/capital-providers"><span>Capital provider</span><h3>Publish lending criteria.</h3><b>Continue →</b></a><a class="choice-card choice-card--light" href="/financing-scenarios"><span>Sponsor / borrower</span><h3>Submit a financing scenario.</h3><b>Continue →</b></a></div></div></section>
+  <section class="section contact"><div class="wrap contact__grid"><div class="contact__intro reveal"><p class="eyebrow">Start With Criteria</p><h2>Build the right relationship first.</h2><p class="lede">Capital provider or defined financing scenario — choose the path that fits.</p><div class="contact__detail"><div class="contact__detail-item"><span>Email</span><a href="mailto:${email}">${email}</a><a href="tel:${group.phone}" style="margin-left:18px">${group.phoneLabel}</a></div></div></div><div class="choice-grid choice-grid--stack reveal"><a class="choice-card choice-card--light" href="/capital-providers"><span>Capital provider</span><h3>Publish lending criteria.</h3><b>Continue →</b></a><a class="choice-card choice-card--light" href="/financing-scenarios"><span>Sponsor / borrower</span><h3>Submit a financing scenario.</h3><b>Continue →</b></a></div></div></section>
 </main>${footer()}</body></html>`;
 
 const capital = pageShell("capital", "capital", `${pageHero("Capital Providers", "Publish your lending criteria.", "Tell Pegasus what you want to fund. We use the criteria to determine whether a direct conversation is warranted.")}
@@ -232,9 +222,9 @@ const about = pageShell("about", "about", `${pageHero("About", "A specialized pr
 
 const aaplSchema = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"AAPL 17th Annual Conference","startDate":"2026-11-09","endDate":"2026-11-10","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Caesars Palace Conference Center","address":{"@type":"PostalAddress","streetAddress":"3570 Las Vegas Boulevard South","addressLocality":"Las Vegas","addressRegion":"NV","postalCode":"89109","addressCountry":"US"}},"url":"https://aaplonline.com/conference/"}</script>';
 
-const aapl = pageShell("aapl", "capital", `${pageHero("AAPL 2026 · November 9–10 · Las Vegas", "Let’s compare criteria, not business cards.", "Meet Pegasus Lenders Group at the AAPL Annual Conference and tell us what your firm actually wants to fund.", `<a class="btn btn--invert" href="#aapl-form">Publish Your Buy Box</a><a class="btn btn--ghost" href="https://aaplonline.com/conference/" target="_blank" rel="noopener">Conference Details</a>`)}
-<section class="section"><div class="wrap"><div class="section-head"><p class="eyebrow">Caesars Palace · Conference Center</p><h2>Build useful private-credit relationships.</h2><p class="lede">Pegasus is meeting direct lenders, fund managers, family offices, servicers, and strategic partners across residential investment, multifamily, commercial, bridge, and construction capital.</p></div><div class="check-grid"><div><h3>Bring your criteria</h3><ul class="check-list"><li>States and markets</li><li>Loan-size range</li><li>Property types</li><li>Leverage and lien position</li><li>Construction appetite</li></ul></div><div><h3>We will bring</h3><ul class="check-list"><li>Defined scenarios</li><li>Relevant sponsor context</li><li>Clear capital requirements</li><li>Timing and exit facts</li><li>Direct follow-up</li></ul></div></div></div></section>
-<section class="section contact" id="aapl-form"><div class="wrap contact__grid"><div class="contact__intro"><p class="eyebrow">AAPL Capital Partner Access</p><h2>What do you want to fund?</h2><p class="lede">Use this page during or after the conference. Your criteria remain subject to direct review.</p></div><div class="form-wrap">${capitalProviderForm("AAPL 2026")}</div></div></section>`, aaplSchema);
+const aapl = pageShell("aapl", "capital", `${pageHero("AAPL 2026 · November 9–10 · Las Vegas", "Let’s compare criteria, not business cards.", "The November 9–10, 2026 conference has concluded. Share your lending criteria for a direct follow-up conversation.", `<a class="btn btn--invert" href="#aapl-form">Publish Your Buy Box</a><a class="btn btn--ghost" href="https://aaplonline.com/conference/" target="_blank" rel="noopener">Conference Details</a>`)}
+<section class="section"><div class="wrap"><div class="section-head"><p class="eyebrow">Caesars Palace · Conference Center</p><h2>Build useful private-credit relationships.</h2><p class="lede">Pegasus welcomes follow-up conversations with direct lenders, fund managers, family offices, servicers, and strategic partners across residential investment, multifamily, commercial, bridge, and construction capital.</p></div><div class="check-grid"><div><h3>Bring your criteria</h3><ul class="check-list"><li>States and markets</li><li>Loan-size range</li><li>Property types</li><li>Leverage and lien position</li><li>Construction appetite</li></ul></div><div><h3>Discussion topics</h3><ul class="check-list"><li>Defined scenarios</li><li>Relevant sponsor context</li><li>Clear capital requirements</li><li>Timing and exit facts</li><li>Direct follow-up</li></ul></div></div></div></section>
+<section class="section contact" id="aapl-form"><div class="wrap contact__grid"><div class="contact__intro"><p class="eyebrow">AAPL Capital Partner Access</p><h2>What do you want to fund?</h2><p class="lede">Use this page for post-conference follow-up. Your criteria remain subject to direct review.</p></div><div class="form-wrap">${capitalProviderForm("AAPL 2026")}</div></div></section>`, aaplSchema);
 
 function legalPage(key, eyebrow, title, paragraphs) {
   return pageShell(key, "", `${pageHero(eyebrow, title, "Effective November 2, 2026.")}<section class="section"><div class="wrap legal-copy">${paragraphs}</div></section>`);
@@ -248,7 +238,7 @@ const disclosures = legalPage("disclosures", "Important Information", "Disclosur
 
 const thanks = pageShell("thanks", "", `${pageHero("Introduction Received", "Thank you.", "Pegasus will review the information and respond when there is a credible basis for a direct conversation.", `<a class="btn btn--invert" href="/">Return Home</a>`)}<section class="section"><div class="wrap"><div class="legal-callout"><h2>No commitment has been created.</h2><p>Your submission is a request for business contact only. Do not send sensitive documents unless a secure process is provided later.</p></div></div></section>`);
 
-const notFound = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Page Not Found — Pegasus Lenders Group</title><meta name="robots" content="noindex"/><link rel="stylesheet" href="/styles.css?v=20261102-2"/><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/></head><body>${header()}<main>${pageHero("404", "Page not found.", "The page may have moved as Pegasus updated its private-credit platform.", `<a class="btn btn--invert" href="/">Return Home</a>`)}</main>${footer()}</body></html>`;
+const notFound = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Page Not Found — Pegasus Lenders Group</title><meta name="robots" content="noindex"/><link rel="stylesheet" href="/styles.css?v=20261205"/><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/></head><body>${header()}<main>${pageHero("404", "Page not found.", "The page may have moved as Pegasus updated its private-credit platform.", `<a class="btn btn--invert" href="/">Return Home</a>`)}</main>${footer()}</body></html>`;
 
 const pages = {"index.html":home,"capital-providers.html":capital,"financing-scenarios.html":scenarios,"credit-criteria.html":criteria,"how-it-works.html":process,"development-experience.html":experience,"about.html":about,"aapl.html":aapl,"privacy.html":privacy,"terms.html":terms,"disclosures.html":disclosures,"thank-you.html":thanks,"404.html":notFound};
 for (const [file, content] of Object.entries(pages)) writeFileSync(new URL(file, root), content);

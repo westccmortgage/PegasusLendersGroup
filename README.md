@@ -56,3 +56,31 @@ The full generator runs the corporate generation last. The static site remains d
 The two existing Netlify Forms are `capital-provider-criteria` and `financing-scenario`. Preserve the consent language, UTM fields, form names and `/thank-you` handling. Corporate pages do not introduce new forms, payments, user accounts or administration.
 
 Keep corporate front changes separate from the central-admin work; review the deployment preview before production release.
+
+## Technical verification
+
+After changing either generator, regenerate the complete site and validate metadata:
+
+```sh
+node tools/generate-site.mjs
+node tools/check-corporate.mjs
+node tools/check-technical.mjs
+```
+
+Run the installed Netlify CLI locally, without linking or deploying:
+
+```sh
+netlify dev --offline --no-open --skip-gitignore --framework '#static' --dir . --port 8875
+node tools/check-technical.mjs http://localhost:8875
+```
+
+The HTTP check only accepts localhost. It checks canonical and trailing-slash URLs,
+`.html` redirects, query preservation, existing redirects, missing-page 404s and the
+social image. It never submits a form. Production remains `pegasuslendersgroup.com`;
+these local results do not verify Cloudflare, real Netlify Forms delivery or Google indexing.
+
+The corporate generator owns the final `_redirects`. Explicit rewrites serve known
+HTML routes after Netlify slash normalization; do not introduce slash-removal 301s,
+which can loop. HTTPS enforcement belongs at the CDN and requires a separate approved
+production configuration change. Keep the existing phone in the content registry so
+regeneration preserves the published contact details.

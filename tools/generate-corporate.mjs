@@ -1,5 +1,5 @@
 import { writeFileSync, mkdirSync } from "node:fs";
-import { group, businessLines, navigation, mediaItems, legacyPaths, principles, partnershipAreas, editorialArticles } from "./corporate-content.mjs";
+import { group, businessLines, navigation, mediaItems, legacyPaths, principles, partnershipAreas, editorialArticles, organizationSchema } from "./corporate-content.mjs";
 
 const root = new URL("../", import.meta.url);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
@@ -37,7 +37,7 @@ function header(active) {
 function footer() {
   return `<footer class="footer">
     <div class="wrap footer-inner">
-      <span class="footer-name">© ${new Date().getFullYear()} ${escape(group.name)}</span>
+      <span class="footer-name">© ${new Date().getFullYear()} ${escape(group.name)} &nbsp;·&nbsp; <a href="tel:${group.phone}" style="color:inherit;font-weight:600">${group.phoneLabel}</a></span>
       <nav class="footer-nav" aria-label="Legal and corporate links">
         <a href="https://pegasuscapitalnetwork.com/chatgpt-for-business.html?source=pegasuslendersgroup.com">ChatGPT by OpenAI</a>
         <a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclosures">Disclosures</a>
@@ -49,16 +49,21 @@ function footer() {
 function layout(page) {
   const title = page.key === "home" ? group.name : page.title + " | " + group.shortName;
   const canonical = group.domain + page.path;
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": group.domain + "/#organization",
-    name: group.name,
-    url: group.domain + "/",
-    logo: group.domain + group.mark,
-    email: group.email,
-    description: group.overview
-  };
+  const schemas = [organizationSchema];
+  if (page.article) schemas.push({
+    "@context": "https://schema.org", "@type": "Article",
+    "@id": canonical + "#article", headline: page.title,
+    description: page.description, datePublished: page.article.date,
+    mainEntityOfPage: canonical,
+    publisher: { "@id": group.domain + "/#organization" }
+  }, {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: group.domain + "/" },
+      { "@type": "ListItem", position: 2, name: "Insights", item: group.domain + "/insights" },
+      { "@type": "ListItem", position: 3, name: page.title, item: canonical }
+    ]
+  });
   const robots = ["deploy-preview", "branch-deploy"].includes(process.env.CONTEXT) ? "noindex,nofollow" : "index,follow";
   return `<!DOCTYPE html>
 <html lang="en">
@@ -75,6 +80,10 @@ function layout(page) {
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(page.description)}">
   <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${group.domain}${group.socialImage}">
+  <meta property="og:image:alt" content="Pegasus Lenders Group emblem">
+  <meta name="twitter:image" content="${group.domain}${group.socialImage}">
+  <meta name="twitter:image:alt" content="Pegasus Lenders Group emblem">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="${escape(title)}">
   <meta name="twitter:description" content="${escape(page.description)}">
@@ -83,7 +92,7 @@ function layout(page) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/corporate.css?v=8">
-  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script>
+  <script type="application/ld+json">${JSON.stringify(schemas).replace(/</g,"\\u003c")}</script>
 </head>
 <body class="${page.key === "home" ? "corporate-home" : "corporate-inner"}">
   <a class="skip" href="#main">Skip to content</a>
@@ -209,7 +218,7 @@ const pages = [
     key: "contact", file: "contact.html", path: "/contact", title: "Contact",
     description: "Corporate and strategic partnership inquiries for Pegasus Lenders Group LLC.",
     body: heading(group.name, "Contact", "Corporate and strategic partnership inquiries.") +
-      contentGrid("Corporate inquiries", prose('<p><a class="contact-email" href="mailto:' + escape(group.email) + '">' + escape(group.email) + "</a></p>"))
+      contentGrid("Corporate inquiries", prose('<p><a class="contact-email" href="mailto:' + escape(group.email) + '">' + escape(group.email) + '</a></p><p><a class="contact-email" href="tel:' + group.phone + '">' + group.phoneLabel + "</a></p>"))
   }
 ];
 
@@ -217,7 +226,7 @@ for (const article of editorialArticles) {
   pages.push({
     key: "insight-" + article.slug,
     file: "insights/" + article.slug + ".html",
-    path: articlePath(article),
+    path: articlePath(article), article,
     title: article.title, active: "insights", description: article.summary, lastmod: article.date,
     body: heading("Pegasus Perspectives", article.title, article.summary) +
       contentGrid(article.category + " · " + article.dateLabel, prose(
@@ -231,7 +240,7 @@ for (const page of pages) writeFileSync(new URL(page.file, root), layout(page));
 
 const paths = [
   ...pages.map(p => ({ path: p.path, lastmod: p.lastmod || group.lastUpdated })),
-  ...legacyPaths.map(path => ({ path, lastmod: "2026-11-02" }))
+  ...legacyPaths.map(path => ({ path, lastmod: "2026-12-05" }))
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p =>
   "  <url><loc>" + group.domain + p.path + "</loc><lastmod>" + p.lastmod + "</lastmod><changefreq>" +
@@ -265,3 +274,18 @@ The corporate website does not accept investments, loan commitments, sensitive d
 `;
 writeFileSync(new URL("llms.txt", root), machineReadable);
 console.log("Generated " + pages.length + " corporate pages, sitemap and llms.txt.");
+
+// Netlify normalizes trailing slashes before matching. Rewrite canonical routes
+// to their static file, rather than adding a slash-removal redirect loop.
+const redirects = `https://pegasuslenders.netlify.app/* ${group.domain}/:splat 301!
+https://main--pegasuslenders.netlify.app/* ${group.domain}/:splat 301!
+/opportunity /financing-scenarios 301
+/opportunity.html /financing-scenarios 301
+/project /financing-scenarios 301
+/project.html /financing-scenarios 301
+/aapl2026 /aapl?utm_source=aapl&utm_medium=conference&utm_campaign=aapl_2026 302
+/index.html / 301!
+` + [...paths.filter(p => p.path !== "/").map(p => p.path), "/thank-you"].map(path =>
+  `${path}.html ${path} 301!\n${path} ${path}.html 200`
+).join("\n") + "\n";
+writeFileSync(new URL("_redirects", root), redirects);

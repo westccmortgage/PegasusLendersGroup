@@ -2249,3 +2249,18 @@ p {
     margin-bottom: 2rem;
   }
 }
+
+/* Consent links must remain readable against the dark intake form. */
+.contact .checkbox-field a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.contact .checkbox-field a:hover,
+.contact .checkbox-field a:focus-visible {
+  color: #ffffff;
+}
+.contact .checkbox-field a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
