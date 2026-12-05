@@ -39,6 +39,7 @@ function footer() {
     <div class="wrap footer-inner">
       <span class="footer-name">© ${new Date().getFullYear()} ${escape(group.name)}</span>
       <nav class="footer-nav" aria-label="Legal and corporate links">
+        <a href="https://pegasuscapitalnetwork.com/chatgpt-for-business.html?source=pegasuslendersgroup.com">ChatGPT by OpenAI</a>
         <a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclosures">Disclosures</a>
       </nav>
     </div>
