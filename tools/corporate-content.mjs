@@ -4,9 +4,12 @@ export const group = Object.freeze({
   shortName: "Pegasus Lenders Group",
   domain: "https://pegasuslendersgroup.com",
   email: "contact@pegasuslendersgroup.com",
+  phone: "+15106866062",
+  phoneLabel: "(510) 686-6062",
   mark: "/assets/pegasus-corporate-mark-v1.png",
+  socialImage: "/assets/pegasus-corporate-watermark-v1.png",
   overview: "A business group focused on real estate capital, business networks and the development of financial platforms.",
-  lastUpdated: "2026-12-04"
+  lastUpdated: "2026-12-05"
 });
 
 export const businessLines = Object.freeze([
@@ -96,3 +99,11 @@ export const legacyPaths = Object.freeze([
   "/capital-providers", "/financing-scenarios", "/credit-criteria", "/how-it-works",
   "/development-experience", "/aapl", "/privacy", "/terms", "/disclosures"
 ]);
+
+// Shared identity only: business relationships are not identity-equivalent sameAs URLs.
+export const organizationSchema = Object.freeze({
+  "@context": "https://schema.org", "@type": "Organization",
+  "@id": group.domain + "/#organization", name: group.name,
+  url: group.domain + "/", logo: group.domain + group.mark,
+  email: group.email, description: group.overview
+});
