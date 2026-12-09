@@ -39,6 +39,9 @@ function footer() {
     <div class="wrap footer-inner">
       <span class="footer-name">© ${new Date().getFullYear()} ${escape(group.name)} &nbsp;·&nbsp; <a href="tel:${group.phone}" style="color:inherit;font-weight:600">${group.phoneLabel}</a></span>
       <nav class="footer-nav" aria-label="Legal and corporate links">
+        <a href="https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Lender Directory</a>
+        <a href="https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Loan Calculators</a>
+        <a href="https://pegasuscapitalnetwork.com/scenario-intake.html?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Match a Deal</a>
         <a href="https://pegasuscapitalnetwork.com/chatgpt-for-business.html?source=pegasuslendersgroup.com">ChatGPT by OpenAI</a>
         <a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclosures">Disclosures</a>
       </nav>
