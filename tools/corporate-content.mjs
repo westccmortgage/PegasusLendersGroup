@@ -9,7 +9,7 @@ export const group = Object.freeze({
   mark: "/assets/pegasus-corporate-mark-v1.png",
   socialImage: "/assets/pegasus-corporate-watermark-v1.png",
   overview: "A business group focused on real estate capital, business networks and the development of financial platforms.",
-  lastUpdated: "2026-12-05"
+  lastUpdated: "2026-12-08"
 });
 
 export const businessLines = Object.freeze([
@@ -90,6 +90,9 @@ export const editorialArticles = Object.freeze([
 // Verified public destinations. An unpublished editorial item must not appear here.
 export const mediaItems = Object.freeze([
   { type: "Video", title: "Introduction to Pegasus Capital Network", destination: "https://youtu.be/JOvxuvzWVqc" },
+  { type: "Directory", title: "U.S. Lender Directory & 2025 HMDA Rankings", destination: "https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=crosslink" },
+  { type: "Tools", title: "Real Estate Loan Calculators (DSCR, Fix & Flip, Bridge, Construction)", destination: "https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&utm_medium=crosslink" },
+  { type: "Platform", title: "Submit a Financing Scenario", destination: "https://pegasuscapitalnetwork.com/scenario-intake.html?utm_source=pegasuslendersgroup&utm_medium=crosslink" },
   { type: "Platform", title: "Pegasus Network Feed", destination: "https://pegasuscapitalnetwork.com/feed" },
   { type: "YouTube", title: "Pegasus Capital Network channel", destination: "https://www.youtube.com/@PegasusCapitalNetwork" }
 ]);
