@@ -4,12 +4,28 @@ export const group = Object.freeze({
   shortName: "Pegasus Lenders Group",
   domain: "https://pegasuslendersgroup.com",
   email: "contact@pegasuslendersgroup.com",
+  partnershipsEmail: "partnerships@pegasuslendersgroup.com",
   phone: "+15106866062",
+  phoneFormatted: "+1-510-686-6062",
   phoneLabel: "(510) 686-6062",
   mark: "/assets/pegasus-corporate-mark-v1.png",
   socialImage: "/assets/pegasus-corporate-watermark-v1.png",
+  cssVersion: "9",
+  scriptVersion: "20261212",
   overview: "A business group focused on real estate capital, business networks and the development of financial platforms.",
-  lastUpdated: "2026-12-08"
+  lastUpdated: "2026-12-12"
+});
+
+export const founderProfile = Object.freeze({
+  id: group.domain + "/leadership#anatoliy-kanevsky",
+  name: "Anatoliy Kanevsky",
+  jobTitle: "Founder",
+  roleLabel: "Founder, Pegasus Lenders Group LLC",
+  linkedin: "https://www.linkedin.com/in/anatoliy-kanevsky-0697442b5/",
+  youtube: "https://www.youtube.com/@PegasusCapitalNetwork",
+  companyLinkedin: "https://www.linkedin.com/company/pegasus-capital-network/",
+  bio50: "Anatoliy Kanevsky is the Founder of Pegasus Lenders Group LLC, the corporate umbrella behind Pegasus Capital Network and Pegasus Direct Lending. With over two decades in mortgage finance, private real estate credit, and Los Angeles residential development, he focuses on disciplined underwriting, construction execution, and real-asset capital infrastructure.",
+  bio150: "Anatoliy Kanevsky is the Founder of Pegasus Lenders Group LLC, a business group developing platforms and direct capital relationships across real estate finance, construction execution, and digital infrastructure. He brings more than two decades of hands-on experience spanning mortgage finance, private credit structuring, and ground-up residential development in Los Angeles through California Residential Development Partners. Under the Pegasus umbrella, Anatoliy leads Pegasus Capital Network—an open industry platform indexing more than 2,900 companies across 47+ U.S. states with lending programs, construction inspections, and a live Infrastructure Deal Monitor—alongside the developing Pegasus Direct Lending initiative and the Pegasus Private Network educational platform. He also hosts Pegasus News on YouTube, interviewing institutional lenders, developers, and infrastructure operators across North America. Anatoliy speaks regularly on private real estate credit cycles, construction draw controls, and financing AI and data-center infrastructure, emphasizing practical execution, transparent capital relationships, and institutional discipline over hype."
 });
 
 export const businessLines = Object.freeze([
@@ -17,7 +33,7 @@ export const businessLines = Object.freeze([
     id: "capital-network",
     name: "Pegasus Capital Network",
     focus: "Business and capital connectivity",
-    description: "An operating business discovery and professional network across capital, real estate, construction, technology, infrastructure and other industries. The platform brings business profiles, market sectors and professional relationships into one place.",
+    description: "An operating business discovery and professional network across capital, real estate, construction, technology, infrastructure and other industries. The platform brings business profiles, lender rankings, deal monitoring, construction inspections and professional relationships into one place.",
     destination: "https://pegasuscapitalnetwork.com/",
     label: "Visit the platform",
     external: true
@@ -26,7 +42,7 @@ export const businessLines = Object.freeze([
     id: "direct-lending",
     name: "Pegasus Direct Lending",
     focus: "Private real estate credit",
-    description: "A developing private real estate credit initiative focused on business-purpose financing and capital relationships. Its current public overview connects visitors to the existing capital-relationship desk.",
+    description: "A developing private real estate credit initiative focused on business-purpose financing and institutional capital relationships. Its current public overview connects visitors to the existing capital-relationship desk and dual-track Pegasus routing.",
     destination: "/direct-lending",
     label: "Overview",
     external: false
@@ -42,10 +58,46 @@ export const businessLines = Object.freeze([
   }
 ]);
 
+export const ecosystemMetrics = Object.freeze([
+  {
+    value: "2,900+",
+    label: "Indexed Companies",
+    destination: "https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=ecosystem"
+  },
+  {
+    value: "47+",
+    label: "U.S. States",
+    destination: "https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=ecosystem"
+  },
+  {
+    value: "179+",
+    label: "Lending Programs",
+    destination: "https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=ecosystem"
+  },
+  {
+    value: "Live",
+    label: "Infrastructure Deal Monitor",
+    destination: "https://pegasuscapitalnetwork.com/infrastructure?utm_source=pegasuslendersgroup&utm_medium=ecosystem"
+  },
+  {
+    value: "Active",
+    label: "Construction Inspections",
+    destination: "https://pegasuscapitalnetwork.com/inspections?utm_source=pegasuslendersgroup&utm_medium=ecosystem"
+  }
+]);
+
+export const ecosystemLinks = Object.freeze([
+  { label: "Lender Directory", destination: "https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=ecosystem" },
+  { label: "Infrastructure Deal Monitor", destination: "https://pegasuscapitalnetwork.com/infrastructure?utm_source=pegasuslendersgroup&utm_medium=ecosystem" },
+  { label: "Construction Inspections", destination: "https://pegasuscapitalnetwork.com/inspections?utm_source=pegasuslendersgroup&utm_medium=ecosystem" },
+  { label: "Media & Partner Kit", destination: "https://pegasuscapitalnetwork.com/media-kit?utm_source=pegasuslendersgroup&utm_medium=ecosystem" }
+]);
+
 export const navigation = Object.freeze([
   { key: "about", path: "/about", label: "The Group" },
   { key: "businesses", path: "/businesses", label: "Businesses" },
   { key: "leadership", path: "/leadership", label: "Leadership" },
+  { key: "press-and-media", path: "/press-and-media", label: "Press & Media" },
   { key: "insights", path: "/insights", label: "Insights" },
   { key: "partnerships", path: "/partnerships", label: "Partnerships" },
   { key: "contact", path: "/contact", label: "Contact" }
@@ -64,6 +116,52 @@ export const partnershipAreas = Object.freeze([
   "Development, construction and real-asset expertise",
   "Business networks and strategic commercial relationships",
   "Technology, infrastructure and operational expertise"
+]);
+
+export const speakingTopics = Object.freeze([
+  {
+    title: "Private Real Estate Credit",
+    description: "Evaluating business-purpose bridge, construction, acquisition, and transitional capital structures across shifting rate environments, lender buy boxes, and liquidity cycles."
+  },
+  {
+    title: "Construction Execution & Draw Controls",
+    description: "Connecting credit underwriting with jobsite reality through scope verification, budget discipline, milestone draw governance, and independent field inspections."
+  },
+  {
+    title: "AI & Data-Center Infrastructure Financing",
+    description: "Structuring capital stacks for power-constrained land, utility interconnection timelines, transformer procurement, and next-generation digital infrastructure builds."
+  }
+]);
+
+export const conferenceHubs = Object.freeze([
+  {
+    slug: "metro-connect-2027",
+    path: "/events/metro-connect-2027",
+    name: "Metro Connect USA 2027",
+    eyebrow: "Conference Hub · February 7–10, 2027 · Hollywood, FL / Miami",
+    title: "Metro Connect USA 2027 — Meetings & Infrastructure Desk",
+    lead: "Anatoliy Kanevsky will be on-site in Hollywood, FL / Miami February 6–9, 2027 for executive meetings, digital infrastructure capital discussions, and on-site Pegasus News interviews.",
+    description: "Meet Pegasus Lenders Group and Pegasus Capital Network at Metro Connect USA 2027 (Feb 7–10, 2027, Hollywood, FL / Miami; Anatoliy Kanevsky on-site Feb 6–9, 2027).",
+    conferenceDates: "February 7–10, 2027",
+    onsiteDates: "February 6–9, 2027 (Anatoliy Kanevsky on-site)",
+    location: "Hollywood, FL / Miami",
+    startDate: "2027-02-07",
+    endDate: "2027-02-10",
+    inquiryLabel: "Conference Meeting — Metro Connect USA 2027",
+    focusPoints: [
+      "Data-center, power, fiber and land infrastructure capital relationships ($2M+ structured scenarios)",
+      "Private credit fund, lender and family-office buy-box alignment",
+      "Infrastructure Deal Monitor listings and institutional visibility on Pegasus Capital Network",
+      "Short-form executive interviews for the Pegasus News YouTube channel"
+    ],
+    meetingWindows: [
+      "Saturday, Feb 6, 2027 (Pre-Conference)",
+      "Sunday, Feb 7, 2027",
+      "Monday, Feb 8, 2027",
+      "Tuesday, Feb 9, 2027",
+      "Pre-Event / Post-Event Call"
+    ]
+  }
 ]);
 
 // Editorial content is maintained separately from site navigation and business records.
@@ -91,22 +189,70 @@ export const editorialArticles = Object.freeze([
 export const mediaItems = Object.freeze([
   { type: "Video", title: "Introduction to Pegasus Capital Network", destination: "https://youtu.be/JOvxuvzWVqc" },
   { type: "Directory", title: "U.S. Lender Directory & 2025 HMDA Rankings", destination: "https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=crosslink" },
+  { type: "Infrastructure", title: "Live Infrastructure Deal Monitor", destination: "https://pegasuscapitalnetwork.com/infrastructure?utm_source=pegasuslendersgroup&utm_medium=crosslink" },
+  { type: "Inspections", title: "Construction Inspections & Draw Verification", destination: "https://pegasuscapitalnetwork.com/inspections?utm_source=pegasuslendersgroup&utm_medium=crosslink" },
   { type: "Tools", title: "Real Estate Loan Calculators (DSCR, Fix & Flip, Bridge, Construction)", destination: "https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&utm_medium=crosslink" },
   { type: "Platform", title: "Submit a Financing Scenario", destination: "https://pegasuscapitalnetwork.com/scenario-intake.html?utm_source=pegasuslendersgroup&utm_medium=crosslink" },
   { type: "Platform", title: "Pegasus Network Feed", destination: "https://pegasuscapitalnetwork.com/feed" },
-  { type: "YouTube", title: "Pegasus Capital Network channel", destination: "https://www.youtube.com/@PegasusCapitalNetwork" }
+  { type: "YouTube", title: "Pegasus News & Pegasus Capital Network YouTube channel", destination: "https://www.youtube.com/@PegasusCapitalNetwork" }
 ]);
 
-// Existing public routes remain part of the site. Their content, forms and legal text are not regenerated here.
+// Desk, archive and legal routes unified under the corporate design system.
 export const legacyPaths = Object.freeze([
   "/capital-providers", "/financing-scenarios", "/credit-criteria", "/how-it-works",
   "/development-experience", "/aapl", "/privacy", "/terms", "/disclosures"
 ]);
 
-// Shared identity only: business relationships are not identity-equivalent sameAs URLs.
+export const founderSchema = Object.freeze({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": founderProfile.id,
+  name: founderProfile.name,
+  jobTitle: founderProfile.jobTitle,
+  url: group.domain + "/leadership",
+  worksFor: { "@id": group.domain + "/#organization" },
+  sameAs: [
+    founderProfile.linkedin,
+    founderProfile.youtube
+  ]
+});
+
 export const organizationSchema = Object.freeze({
-  "@context": "https://schema.org", "@type": "Organization",
-  "@id": group.domain + "/#organization", name: group.name,
-  url: group.domain + "/", logo: group.domain + group.mark,
-  email: group.email, description: group.overview
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": group.domain + "/#organization",
+  name: group.name,
+  url: group.domain + "/",
+  logo: group.domain + group.mark,
+  email: group.email,
+  telephone: group.phoneFormatted,
+  description: group.overview,
+  founder: {
+    "@type": "Person",
+    "@id": founderProfile.id,
+    name: founderProfile.name,
+    jobTitle: founderProfile.jobTitle,
+    url: group.domain + "/leadership",
+    sameAs: [
+      founderProfile.linkedin,
+      founderProfile.youtube
+    ]
+  },
+  sameAs: [
+    founderProfile.companyLinkedin,
+    founderProfile.youtube,
+    "https://www.instagram.com/pegasuscapitalnetwork/"
+  ],
+  subOrganization: [
+    {
+      "@type": "Organization",
+      name: "Pegasus Capital Network",
+      url: "https://pegasuscapitalnetwork.com"
+    },
+    {
+      "@type": "Organization",
+      name: "Pegasus Private Network",
+      url: "https://pegasusprivatenetwork.com"
+    }
+  ]
 });

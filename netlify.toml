@@ -1,8 +1,10 @@
 # Netlify configuration — Pegasus Lenders Group
-# Static site; Netlify scans the published HTML for the two intake forms.
+# Static site; Netlify and sites-host scan published HTML for Netlify intake forms
+# (capital-provider-criteria, financing-scenario, corporate-inquiry, conference-meeting).
 
 [build]
   publish = "."
   command = ""
 
-# Redirects and security headers live in _redirects and _headers.
+# Redirects (including explicit 404! rules blocking /CLAUDE.md, /README.md, and /tools/*)
+# and security headers live in _redirects and _headers.
