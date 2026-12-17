@@ -16,6 +16,18 @@ export const group = Object.freeze({
   lastUpdated: "2026-12-12"
 });
 
+export const privateInvestors = Object.freeze({
+  destination: "https://pegasusdirectlending.com/investors",
+  title: "Private Investors",
+  intro: "Interested in lending against California real estate? See how Pegasus Direct Lending approaches a loan review.",
+  topics: [
+    "How the property is valued and what secures the loan",
+    "How the borrower plans to repay and what could delay repayment",
+    "What to ask about timing, liquidity and the risk of loss"
+  ],
+  action: "Explore Private Lending"
+});
+
 export const founderProfile = Object.freeze({
   id: group.domain + "/leadership#anatoliy-kanevsky",
   name: "Anatoliy Kanevsky",

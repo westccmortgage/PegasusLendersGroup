@@ -158,13 +158,19 @@ for (const fname of ["form-name", "inquiryType", "utmSource", "utmMedium", "utmC
   assert(cap.includes(`name="${fname}"`), "capital-providers.html: missing form field " + fname);
 }
 
-// Financing scenarios & Direct lending dual-track triage checks
+// Financing scenarios keep two tracks. Direct Lending also serves private investors.
 const fin = read("financing-scenarios.html");
 assert(fin.includes('name="financing-scenario"') && fin.includes('data-netlify="true"') && fin.includes('netlify-honeypot="bot-field"') && fin.includes('js-track-form'), "financing-scenarios.html: missing required Netlify form attributes");
 for (const fname of ["form-name", "inquiryType", "utmSource", "utmMedium", "utmCampaign", "landingPage", "referrer", "bot-field", "name", "email", "phone", "company", "state", "propertyType", "requestedAmount", "purpose", "closingDate", "lienPosition", "message", "consent"]) {
   assert(fin.includes(`name="${fname}"`), "financing-scenarios.html: missing form field " + fname);
 }
 const dl = read("direct-lending.html");
+assert(dl.includes('href="#private-investors"'), "Direct Lending needs a mobile shortcut to the investor track");
+assert.equal((dl.match(/<article class="track-card/g) || []).length, 3);
+const investor = dl.match(/<article [^>]*id="private-investors">([\s\S]*?)<\/article>/)?.[1];
+assert(investor?.includes("<h3>Private Investors</h3>"), "Direct Lending needs the private investor track");
+assert(investor.includes('href="https://pegasusdirectlending.com/investors"') && investor.includes("Explore Private Lending"), "Investor link or label missing");
+assert.equal((fin.match(/<article class="track-card/g) || []).length, 2);
 assert(dl.includes("$2M+") && dl.includes("https://pegasuscapitalnetwork.com/calculators") && dl.includes("disclosures"), "direct-lending.html: missing dual-track triage or compliance link");
 assert(fin.includes("$2M+") && fin.includes("https://pegasuscapitalnetwork.com/calculators") && fin.includes("disclosures"), "financing-scenarios.html: missing dual-track triage or compliance link");
 

@@ -1,6 +1,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import {
   group,
+  privateInvestors,
   founderProfile,
   businessLines,
   ecosystemMetrics,
@@ -134,11 +135,11 @@ ${canonical ? `  <meta property="og:url" content="${canonical}">\n` : ""}  <meta
 `;
 }
 
-function heading(label, title, lead) {
+function heading(label, title, lead, action = "") {
   return `<div class="inner-head">
     <p class="eyebrow">${escape(label)}</p>
     <h1 id="page-title">${escape(title)}</h1>
-    <p class="lead">${escape(lead)}</p>
+    <p class="lead">${escape(lead)}</p>${action}
   </div>`;
 }
 
@@ -189,11 +190,23 @@ function ecosystemScaleStrip() {
     </aside>`;
 }
 
-function dualTrackFinancingBlock(isDirectLending = false) {
+function financingTracks(isDirectLending = false) {
   const plgLink = isDirectLending
     ? textLink("/financing-scenarios", "Submit a structured scenario ($2M+)")
     : textLink("#scenario-form", "Continue to PLG direct scenario intake");
-  return `<div class="track-grid">
+  const investorTrack = isDirectLending ? `
+      <article class="track-card" id="private-investors">
+        <p class="eyebrow">Track 3 · Pegasus Direct Lending</p>
+        <h3>${escape(privateInvestors.title)}</h3>
+        <p>${escape(privateInvestors.intro)}</p>
+        <ul class="check-list">
+          ${privateInvestors.topics.map(topic => `<li>${escape(topic)}</li>`).join("\n          ")}
+        </ul>
+        <div class="track-card__actions">
+          <a class="corp-btn" href="${escape(privateInvestors.destination)}"${externalAttrs}>${escape(privateInvestors.action)} ${arrow(true)}</a>
+        </div>
+      </article>` : "";
+  return `<div class="track-grid${isDirectLending ? " track-grid--direct" : ""}">
       <article class="track-card track-card--primary">
         <p class="eyebrow">Track 1 · PLG Direct Desk</p>
         <h3>Structured &amp; Institutional Scenarios ($2M+)</h3>
@@ -222,7 +235,7 @@ function dualTrackFinancingBlock(isDirectLending = false) {
           ${textLink("https://pegasuscapitalnetwork.com/scenario-intake.html?utm_source=pegasuslendersgroup&utm_medium=triage", "PCN live deal intake", true)}
           ${textLink("https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=triage", "Lender directory", true)}
         </div>
-      </article>
+      </article>${investorTrack}
     </div>`;
 }
 
@@ -427,11 +440,12 @@ const pages = [
     path: "/direct-lending",
     title: "Pegasus Direct Lending",
     active: "businesses",
-    description: "An overview of Pegasus Direct Lending, a developing private real estate credit initiative, with dual-track routing across PLG and Pegasus Capital Network.",
+    description: "Explore Pegasus Direct Lending for private investors, submit a structured financing request or find lending tools on Pegasus Capital Network.",
     sitemap: true,
-    body: heading("Businesses / Private real estate credit", "Pegasus Direct Lending", "A developing private real estate credit initiative paired with our human-led capital relationship desk.") +
-      contentGrid("Dual-track triage",
-        dualTrackFinancingBlock(true) +
+    body: heading("Businesses / Private real estate credit", "Pegasus Direct Lending", "Submit a financing request, explore lending tools or learn how private investors can evaluate a real estate loan.",
+        '<div class="investor-jump">' + textLink("#private-investors", "For private investors") + '</div>') +
+      financingTracks(true) +
+      contentGrid("Capital relationships",
         prose(
           paragraph("Pegasus Direct Lending is being developed around real estate finance, hands-on development experience, and long-term institutional capital relationships. Current business-purpose financing inquiries and lender buy-box submissions continue through the Pegasus capital-relationship desk.") +
           '<div class="action-row">' +
@@ -632,7 +646,7 @@ const pages = [
     includeScript: true,
     body: heading("Sponsors & Borrowers", "Submit a defined financing scenario.", "Choose the right path for your capital request: structured institutional scenarios ($2M+) for the PLG direct desk, or self-serve calculators and live directory matching on Pegasus Capital Network.") +
       contentGrid("Dual-track triage",
-        dualTrackFinancingBlock(false) +
+        financingTracks(false) +
         `<div class="check-grid">
           <div><h3>Strong submissions include</h3><ul class="check-list"><li>Property and location</li><li>Purpose and requested amount</li><li>Current basis and existing debt</li><li>Sponsor experience</li><li>Closing timeline and exit</li></ul></div>
           <div><h3>Do not submit here</h3><ul class="check-list"><li>Tax returns or bank statements</li><li>Government identification</li><li>Account or Social Security numbers</li><li>Confidential legal documents</li><li>Unredacted borrower records</li></ul></div>

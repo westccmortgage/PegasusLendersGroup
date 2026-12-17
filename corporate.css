@@ -123,6 +123,15 @@ body::before{
 .scale-links .text-link{font-size:13px}
 
 .track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:28px}
+.track-grid--direct{grid-template-columns:repeat(3,minmax(0,1fr))}
+.track-grid--direct .track-card .eyebrow{font-size:11px;letter-spacing:.085em}
+.investor-jump{display:none}
+@media(max-width:1040px){
+  .investor-jump{display:block;margin-top:16px}
+  .investor-jump .arrow{transform:rotate(90deg)}
+  .track-grid--direct{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .track-grid--direct #private-investors{grid-column:1/-1;scroll-margin-top:20px}
+}
 .track-card{border:1px solid var(--rule);background:#fff;padding:24px 26px;display:flex;flex-direction:column;gap:12px}
 .track-card--primary{background:var(--paper);border-top:2px solid var(--navy)}
 .track-card .eyebrow{margin-bottom:2px}
