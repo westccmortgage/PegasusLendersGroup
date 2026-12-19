@@ -47,6 +47,7 @@ const allHtmlFiles = [
 const sitemapRoutes = [
   "/",
   ...navigation.map(n => n.path),
+  "/leadership",
   "/direct-lending",
   ...legacyPaths,
   ...conferenceHubs.map(e => e.path),
@@ -84,6 +85,9 @@ for (const file of allHtmlFiles) {
   for (const nav of navigation) {
     assert(html.includes('href="' + nav.path + '"'), file + ": missing header nav " + nav.path);
   }
+  assert(html.includes('href="/leadership"'), file + ": /leadership must remain reachable via footer");
+  const primaryNav = html.match(/<nav class="primary"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";
+  assert(!primaryNav.includes('href="/leadership"'), file + ": Leadership must not appear in primary top navbar");
   assert(html.includes('class="network-link" href="https://pegasuscapitalnetwork.com/"'), file + ": missing Capital Network header link");
 
   // Verify JSON-LD parses cleanly and matches upgraded Organization schema

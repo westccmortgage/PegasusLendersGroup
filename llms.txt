@@ -5,11 +5,11 @@
 ## Corporate pages
 - https://pegasuslendersgroup.com/about — The Group
 - https://pegasuslendersgroup.com/businesses — Businesses
-- https://pegasuslendersgroup.com/leadership — Leadership
-- https://pegasuslendersgroup.com/press-and-media — Press & Media
 - https://pegasuslendersgroup.com/insights — Insights
+- https://pegasuslendersgroup.com/press-and-media — Press & Media
 - https://pegasuslendersgroup.com/partnerships — Partnerships
 - https://pegasuslendersgroup.com/contact — Contact
+- https://pegasuslendersgroup.com/leadership — Leadership
 
 ## Business lines
 - Pegasus Capital Network — Business and capital connectivity — https://pegasuscapitalnetwork.com/
