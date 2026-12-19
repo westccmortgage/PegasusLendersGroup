@@ -38,14 +38,18 @@ function header(active) {
   return `<header>
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Pegasus Lenders Group home">
-        <img src="${group.mark}" alt="" width="38" height="33">
+        <img src="${group.mark}" alt="" width="36" height="31">
         <span class="brand-text"><span class="brand-name">Pegasus</span><span class="brand-sub">Lenders Group LLC</span></span>
       </a>
-      <nav class="primary" aria-label="Corporate navigation">${navLinks(active)}</nav>
-      <a class="network-link" href="https://pegasuscapitalnetwork.com/"${externalAttrs}>Capital Network ${arrow(true)}</a>
+      <div class="header-right">
+        <nav class="primary" aria-label="Corporate navigation">${navLinks(active)}</nav>
+        <div class="header-utility">
+          <a class="network-link" href="https://pegasuscapitalnetwork.com/"${externalAttrs}>Capital Network ${arrow(true)}</a>
+        </div>
+      </div>
       <details class="mobile-nav">
         <summary>Menu</summary>
-        <nav class="mobile-links" aria-label="Mobile corporate navigation">${navLinks(active)}<a href="https://pegasuscapitalnetwork.com/"${externalAttrs}>Capital Network ${arrow(true)}</a></nav>
+        <nav class="mobile-links" aria-label="Mobile corporate navigation">${navLinks(active)}<a class="mobile-links__sec" href="/leadership">Leadership</a><a href="https://pegasuscapitalnetwork.com/"${externalAttrs}>Capital Network ${arrow(true)}</a></nav>
       </details>
     </div>
   </header>`;
@@ -53,15 +57,64 @@ function header(active) {
 
 function footer() {
   return `<footer class="footer">
-    <div class="wrap footer-inner">
-      <span class="footer-name">© ${new Date().getFullYear()} ${escape(group.name)} &nbsp;·&nbsp; <a href="tel:${group.phone}" style="color:inherit;font-weight:600">${group.phoneLabel}</a></span>
-      <nav class="footer-nav" aria-label="Legal and corporate links">
-        <a href="https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Lender Directory</a>
-        <a href="https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Loan Calculators</a>
-        <a href="https://pegasuscapitalnetwork.com/scenario-intake.html?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Match a Deal</a>
-        <a href="/press-and-media">Press &amp; Media</a>
-        <a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclosures">Disclosures</a>
-      </nav>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand__name">${escape(group.name)}</div>
+          <p class="footer-brand__desc">${escape(group.overview)}</p>
+          <div class="footer-brand__meta">
+            <div><a href="tel:${group.phone}">${group.phoneLabel}</a></div>
+            <div><a href="mailto:${escape(group.email)}">${escape(group.email)}</a></div>
+            <div><a href="${escape(founderProfile.companyLinkedin)}"${externalAttrs}>LinkedIn</a> &nbsp;·&nbsp; <a href="${escape(founderProfile.youtube)}"${externalAttrs}>YouTube</a></div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>The Group</h3>
+          <ul>
+            <li><a href="/about">The Group</a></li>
+            <li><a href="/leadership">Leadership</a></li>
+            <li><a href="/development-experience">Development Experience</a></li>
+            <li><a href="/partnerships">Partnerships</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Businesses</h3>
+          <ul>
+            <li><a href="/businesses">Operating Architecture</a></li>
+            <li><a href="https://pegasuscapitalnetwork.com/"${externalAttrs}>Pegasus Capital Network</a></li>
+            <li><a href="/direct-lending">Pegasus Direct Lending</a></li>
+            <li><a href="https://pegasusprivatenetwork.com/"${externalAttrs}>Pegasus Private Network</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Operating Tools</h3>
+          <ul>
+            <li><a href="https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Lender Directory</a></li>
+            <li><a href="https://pegasuscapitalnetwork.com/infrastructure?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Infrastructure Deal Monitor</a></li>
+            <li><a href="https://pegasuscapitalnetwork.com/inspections?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Construction Inspections</a></li>
+            <li><a href="https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Loan Calculators</a></li>
+            <li><a href="https://pegasuscapitalnetwork.com/scenario-intake.html?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Match a Deal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Perspectives &amp; Media</h3>
+          <ul>
+            <li><a href="/insights">Insights</a></li>
+            <li><a href="/press-and-media">Press &amp; Media</a></li>
+            <li><a href="/events/metro-connect-2027">Metro Connect USA 2027</a></li>
+            <li><a href="https://pegasuscapitalnetwork.com/media-kit?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Media &amp; Partner Kit</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span class="footer-name">© ${new Date().getFullYear()} ${escape(group.name)} &nbsp;·&nbsp; Not a bank, broker-dealer, investment adviser, or mortgage loan originator.</span>
+        <nav class="footer-nav" aria-label="Legal links">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/disclosures">Disclosures</a>
+        </nav>
+      </div>
     </div>
   </footer>`;
 }
@@ -125,9 +178,9 @@ ${canonical ? `  <meta property="og:url" content="${canonical}">\n` : ""}  <meta
   <a class="skip" href="#main">Skip to content</a>
   ${header(page.active || page.key)}
   <main id="main" tabindex="-1">
-    <section class="page${page.key === "home" ? " home" : ""}" aria-labelledby="page-title">
-      <div class="wrap">${page.body}</div>
-    </section>
+    <div class="page${page.key === "home" ? " home" : ""}">
+      ${page.body}
+    </div>
   </main>
   ${footer()}${scriptTag}
 </body>
@@ -135,16 +188,29 @@ ${canonical ? `  <meta property="og:url" content="${canonical}">\n` : ""}  <meta
 `;
 }
 
-function heading(label, title, lead, action = "") {
-  return `<div class="inner-head">
-    <p class="eyebrow">${escape(label)}</p>
-    <h1 id="page-title">${escape(title)}</h1>
-    <p class="lead">${escape(lead)}</p>${action}
-  </div>`;
+function band(tone, inner, { id = "", compact = false, extraClass = "", ariaLabel = "" } = {}) {
+  const idAttr = id ? ` id="${escape(id)}"` : "";
+  const ariaAttr = ariaLabel ? ` aria-label="${escape(ariaLabel)}"` : "";
+  const padClass = compact ? "band-pad band-pad--compact" : "band-pad";
+  return `<section class="band band--${tone}${extraClass ? " " + extraClass : ""}"${idAttr}${ariaAttr}>
+      <div class="wrap ${padClass}">${inner}</div>
+    </section>`;
 }
 
-function contentGrid(label, content, extraClass = "") {
-  return `<div class="content-grid${extraClass ? " " + extraClass : ""}"><p class="side-label">${escape(label)}</p><div>${content}</div></div>`;
+function heading(label, title, lead, extra = "", crumbLabel = "") {
+  const crumb = crumbLabel ? `<div class="crumb"><a href="/">Home</a> &nbsp;/&nbsp; ${escape(crumbLabel)}</div>` : "";
+  return `<section class="inner-head" aria-labelledby="page-title">
+      <div class="wrap">
+        ${crumb}
+        <p class="eyebrow">${escape(label)}</p>
+        <h1 id="page-title">${escape(title)}</h1>
+        <p class="lead">${escape(lead)}</p>${extra ? "\n        " + extra : ""}
+      </div>
+    </section>`;
+}
+
+function contentBand(label, content, tone = "white", opts = {}) {
+  return band(tone, `<div class="content-grid"><p class="side-label">${escape(label)}</p><div>${content}</div></div>`, opts);
 }
 
 const prose = inner => '<div class="prose">' + inner + "</div>";
@@ -170,22 +236,23 @@ function consentField() {
   return '<div class="field field--full checkbox-field"><label><input type="checkbox" name="consent" value="yes" required> <span>I request a business contact regarding the information submitted and acknowledge the <a href="/privacy">Privacy Policy</a> and <a href="/disclosures">Disclosures</a>.</span></label></div>';
 }
 
-function ecosystemScaleStrip() {
+function homeScaleLedger() {
   const items = ecosystemMetrics.map(m => `<a class="scale-item" href="${escape(m.destination)}"${externalAttrs}>
-        <span class="scale-value">${escape(m.value)}</span>
-        <span class="scale-label">${escape(m.label)}</span>
-      </a>`).join("\n      ");
-  const links = ecosystemLinks.map(l => textLink(l.destination, l.label, true)).join("\n      ");
-  return `<aside class="ecosystem-strip" aria-label="Pegasus operating ecosystem scale">
-      <div class="ecosystem-strip__head">
-        <p class="eyebrow">Ecosystem Scale · Pegasus Capital Network</p>
-        <span class="ecosystem-strip__note">Verified operating footprint across the open Pegasus network</span>
-      </div>
-      <div class="scale-grid">
-      ${items}
-      </div>
-      <div class="scale-links">
-      ${links}
+          <span class="scale-value">${escape(m.value)}</span>
+          <span class="scale-label">${escape(m.label)}</span>
+        </a>`).join("\n        ");
+  const links = ecosystemLinks.map(l => textLink(l.destination, l.label, true)).join("\n          ");
+  return `<aside class="scale-ledger" aria-label="Pegasus operating ecosystem scale">
+      <div class="wrap">
+        <div class="scale-grid">
+        ${items}
+        </div>
+        <div class="scale-rail">
+          <span class="scale-rail__note">Verified Operating Footprint · Pegasus Capital Network</span>
+          <div class="scale-links">
+          ${links}
+          </div>
+        </div>
       </div>
     </aside>`;
 }
@@ -298,9 +365,9 @@ function corporateInquiryForm() {
     ${honeypotField}
     <div class="form-grid">
       <div class="field field--full">
-        <label for="contact-inquiryType">Inquiry Category <span class="req" aria-hidden="true">*</span></label>
+        <label for="contact-inquiryType">Inquiry Track <span class="req" aria-hidden="true">*</span></label>
         <select id="contact-inquiryType" name="inquiryType" required aria-required="true">
-          <option value="">Select</option>
+          <option value="">Select inquiry track</option>
           <option value="Institutional Capital Mandate ($2M+)">Institutional Capital Mandate ($2M+)</option>
           <option value="Lender / Fund Buy-Box">Lender / Fund Buy-Box</option>
           <option value="Conference / Media Partnership">Conference / Media Partnership</option>
@@ -344,14 +411,19 @@ function conferenceMeetingForm(event) {
   </form>`;
 }
 
-const homeRows = businessLines.map(b => `<li><a href="${escape(b.destination)}"${b.external ? externalAttrs : ""}>
-      <span class="business-name">${escape(b.name)}</span>
-      <span class="business-type">${escape(b.focus)}</span>${arrow(b.external)}
-    </a></li>`).join("\n      ");
+const businessStatusLabels = {
+  "capital-network": "Operating Platform",
+  "direct-lending": "Developing Initiative",
+  "private-network": "Educational Initiative"
+};
 
-const businessDetails = businessLines.map(b => `<article class="business-detail">
-      <h2>${escape(b.name)}</h2><p>${escape(b.description)}</p>${textLink(b.destination, b.label, b.external)}
-    </article>`).join("\n");
+const homeBusinessRows = businessLines.map((b, idx) => `<li><a href="${escape(b.destination)}"${b.external ? externalAttrs : ""}>
+      <span class="bi-num">0${idx + 1}</span>
+      <span class="bi-name">${escape(b.name)}</span>
+      <span class="bi-focus">${escape(b.focus)}</span>
+      <span class="bi-status">${escape(businessStatusLabels[b.id] || "Initiative")}</span>
+      ${arrow(b.external)}
+    </a></li>`).join("\n      ");
 
 const articlePath = article => "/insights/" + article.slug;
 const editorialRows = editorialArticles.map(article => `<li><a href="${escape(articlePath(article))}">
@@ -361,9 +433,18 @@ const mediaRows = mediaItems.map(m => `<li><a href="${escape(m.destination)}"${e
       <span class="news-type">${escape(m.type)}</span><span class="news-title">${escape(m.title)}</span>${arrow(true)}
     </a></li>`);
 const newsIndex = `<ul class="news-index">${[...editorialRows, ...mediaRows].join("")}</ul>`;
-const principleList = '<ul class="plain-list">' + principles.map(p => `<li><h3>${escape(p.title)}</h3><p style="font-weight:400;color:var(--body);font-size:15px;line-height:1.65">${escape(p.explanation)}</p></li>`).join("") + "</ul>";
-const partnerList = '<ul class="plain-list">' + partnershipAreas.map(area => "<li>" + escape(area) + "</li>").join("") + "</ul>";
-const speakingList = '<ul class="plain-list">' + speakingTopics.map(t => `<li><h3>${escape(t.title)}</h3><p style="font-weight:400;color:var(--body);font-size:15px;line-height:1.65">${escape(t.description)}</p></li>`).join("") + "</ul>";
+
+const principlesGridHtml = '<div class="principles-grid">' + principles.map((p, idx) =>
+  `<article class="principle-item"><span class="principle-num">0${idx + 1}</span><h3>${escape(p.title)}</h3><p>${escape(p.explanation)}</p></article>`
+).join("") + "</div>";
+
+const partnerGridHtml = '<div class="factor-grid">' + partnershipAreas.map((area, idx) =>
+  `<article class="factor-item"><span class="factor-num">0${idx + 1}</span><h3>${escape(area)}</h3></article>`
+).join("") + "</div>";
+
+const speakingGridHtml = '<div class="speaking-grid">' + speakingTopics.map(t =>
+  `<article class="speaking-item"><h3>${escape(t.title)}</h3><p>${escape(t.description)}</p></article>`
+).join("") + "</div>";
 
 const aaplEventSchema = {
   "@context": "https://schema.org",
@@ -388,6 +469,281 @@ const aaplEventSchema = {
   url: "https://aaplonline.com/conference/"
 };
 
+const leadArticle = editorialArticles[0];
+const leadEvent = conferenceHubs[0];
+const pcnBiz = businessLines.find(b => b.id === "capital-network");
+const dlBiz = businessLines.find(b => b.id === "direct-lending");
+const ppnBiz = businessLines.find(b => b.id === "private-network");
+
+function buildHomeBody() {
+  const heroBand = `<section class="home-hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <div class="home-hero__inner">
+          <p class="eyebrow">${escape(group.name)}</p>
+          <h1 id="page-title">${escape(group.shortName)}</h1>
+          <p class="lead">${escape(group.overview)}</p>
+          <div class="hero-actions">
+            <a class="hero-btn hero-btn--gold" href="https://pegasuscapitalnetwork.com/?utm_source=pegasuslendersgroup&amp;utm_medium=hero"${externalAttrs}>Explore Pegasus Capital Network ${arrow(true)}</a>
+            <a class="hero-btn hero-btn--outline" href="/financing-scenarios">Direct Capital Desk ${arrow(false)}</a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+  const mandateBand = band("white", `<div class="split-4-8">
+      <div>
+        <p class="eyebrow">01 / Mandate</p>
+        <h2>Built for long-term execution.</h2>
+      </div>
+      <div>
+        <p class="lead-copy">Pegasus Lenders Group is the corporate center of a developing ecosystem of business networks, private real estate credit initiatives, and financial platforms—grounded in practical underwriting, construction discipline, and durable commercial relationships.</p>
+        ${principlesGridHtml}
+        <div class="action-row">${textLink("/about", "About The Group")}${textLink("/disclosures", "Regulatory disclosures")}</div>
+      </div>
+    </div>`, { ariaLabel: "Corporate mandate and principles" });
+
+  const businessesBand = band("slate", `<div class="band-head">
+      <div>
+        <p class="eyebrow">02 / Operating Platform</p>
+        <h2>Our businesses</h2>
+      </div>
+      ${textLink("/businesses", "Explore operating architecture")}
+    </div>
+    <ul class="business-index">${homeBusinessRows}</ul>`, { ariaLabel: "Pegasus business lines" });
+
+  const capitalDeskBand = band("navy", `<div class="split-5-7">
+      <div>
+        <p class="eyebrow">03 / Capital Desk</p>
+        <h2>Direct relationships. Distinct paths.</h2>
+        <p class="lead-copy" style="margin-top:16px">Structured institutional scenarios ($2M+) are reviewed directly by the Pegasus capital-relationship desk, while open directory discovery and calculators run self-serve on Pegasus Capital Network.</p>
+        <div class="action-row">
+          ${textLink("/financing-scenarios", "Submit a Scenario ($2M+)")}
+          ${textLink("/capital-providers", "Capital Provider Criteria")}
+          ${textLink("/direct-lending#private-investors", "Private Investors")}
+        </div>
+      </div>
+      <div class="desk-tracks">
+        <div class="desk-col">
+          <div class="desk-kicker">Track 1 · PLG Direct Desk</div>
+          <h3>Structured Scenarios ($2M+)</h3>
+          <p>Human-led review for ground-up construction, bridge, recapitalization, and commercial real-asset mandates.</p>
+          <ul>
+            <li>Confidential criteria-based alignment with funds and private lenders</li>
+            <li>No automated approvals or unlicensed referral fees</li>
+          </ul>
+          ${textLink("/credit-criteria", "Review credit criteria")}
+        </div>
+        <div class="desk-col desk-col--alt">
+          <div class="desk-kicker">Track 2 · Capital Network</div>
+          <h3>Open Tools &amp; Directory</h3>
+          <p>Instant loan calculators, searchable lender directory, construction inspections, and live infrastructure deals.</p>
+          <ul>
+            <li>2,900+ indexed companies across 47+ U.S. states</li>
+            <li>Zero platform commissions or subscription paywalls</li>
+          </ul>
+          ${textLink("https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&utm_medium=home_desk", "Open Loan Calculators", true)}
+        </div>
+      </div>
+    </div>`, { ariaLabel: "Capital relationship desk" });
+
+  const dispatchRows = mediaItems.slice(0, 4).map(m => `<li><a href="${escape(m.destination)}"${externalAttrs}>
+      <span class="dispatch-type">${escape(m.type)}</span>
+      <span class="dispatch-title">${escape(m.title)}</span>
+      ${arrow(true)}
+    </a></li>`).join("");
+
+  const perspectivesBand = band("white", `<div class="split-7-5">
+      <div class="persp-lead">
+        <p class="eyebrow">04 / Perspectives</p>
+        <div class="persp-meta">${escape(leadArticle.category)} &nbsp;·&nbsp; ${escape(leadArticle.dateLabel)}</div>
+        <h2>${escape(leadArticle.title)}</h2>
+        <p>${escape(leadArticle.summary)}</p>
+        ${textLink(articlePath(leadArticle), "Read perspective")}
+      </div>
+      <div class="dispatch-col">
+        <div class="dispatch-head">
+          <span>Media &amp; Network Dispatches</span>
+          ${textLink("/insights", "All insights")}
+        </div>
+        <ul class="dispatch-list">${dispatchRows}</ul>
+      </div>
+    </div>`, { ariaLabel: "Perspectives and media dispatches" });
+
+  const forumBand = band("slate", `<div class="split-7-5">
+      <div>
+        <p class="eyebrow">Upcoming Engagement · ${escape(leadEvent.conferenceDates)}</p>
+        <h2>${escape(leadEvent.name)}</h2>
+        <p class="forum-note">${escape(leadEvent.location)} — ${escape(leadEvent.onsiteDates)}. Executive meetings across digital infrastructure finance, private credit, and Pegasus News interviews.</p>
+        <div class="action-row">${textLink(leadEvent.path, "View conference hub")}${textLink("/press-and-media", "Press & Media room")}</div>
+      </div>
+      <div class="forum-desk">
+        <p class="eyebrow">Corporate &amp; Press Desk</p>
+        <a class="contact-email" href="mailto:${escape(group.email)}">${escape(group.email)}</a>
+        <a class="contact-email" href="mailto:${escape(group.partnershipsEmail)}">${escape(group.partnershipsEmail)}</a>
+        <a class="contact-email" href="tel:${group.phone}">${group.phoneLabel}</a>
+        <div class="action-row"><a class="corp-btn" href="/contact">Submit Inquiry ${arrow(false)}</a></div>
+      </div>
+    </div>`, { compact: true, ariaLabel: "Upcoming conference and corporate inquiries" });
+
+  return heroBand + homeScaleLedger() + mandateBand + businessesBand + capitalDeskBand + perspectivesBand + forumBand;
+}
+
+function buildBusinessesBody() {
+  const jumpRail = `<nav class="jump-rail" aria-label="Business lines index">
+          <a href="#capital-network">01 · Pegasus Capital Network</a>
+          <a href="#direct-lending">02 · Pegasus Direct Lending</a>
+          <a href="#private-network">03 · Pegasus Private Network</a>
+          <a href="#structure-matrix">04 · Structure Matrix</a>
+        </nav>`;
+
+  const pcnMetricGrid = ecosystemMetrics.map(m => `<a class="unit-metric" href="${escape(m.destination)}"${externalAttrs}>
+          <span class="scale-value">${escape(m.value)}</span>
+          <span class="scale-label">${escape(m.label)}</span>
+        </a>`).join("\n        ");
+
+  const pcnModuleList = ecosystemLinks.map(l => `<li><a href="${escape(l.destination)}"${externalAttrs}><span>${escape(l.label)}</span>${arrow(true)}</a></li>`).join("");
+
+  const dossier01 = band("white", `<div class="split-7-5">
+      <div class="dossier-copy">
+        <span class="dossier-status">01 · Operating Platform · Live</span>
+        <h2>${escape(pcnBiz.name)}</h2>
+        <p>${escape(pcnBiz.description)}</p>
+        <ul class="cap-list">
+          <li><strong>Business &amp; Lender Directory</strong><span>Verified profiles &amp; 2025 HMDA rankings</span></li>
+          <li><strong>Self-Serve Deal Tools</strong><span>DSCR, bridge, flip &amp; construction calculators</span></li>
+          <li><strong>Infrastructure Deal Monitor</strong><span>Powered land, equipment &amp; live mandates</span></li>
+          <li><strong>Construction Inspections</strong><span>Independent draw inspectors by ZIP code</span></li>
+        </ul>
+        <div class="action-row">
+          <a class="corp-btn" href="${escape(pcnBiz.destination)}"${externalAttrs}>${escape(pcnBiz.label)} ${arrow(true)}</a>
+        </div>
+      </div>
+      <aside class="unit-ledger" aria-label="Pegasus Capital Network operating scale">
+        <div class="unit-ledger__head">Verified Operating Scale · PCN</div>
+        <div class="unit-metrics">
+        ${pcnMetricGrid}
+        </div>
+        <div class="unit-modules">
+          <div class="unit-modules__label">Direct Platform Modules</div>
+          <ul>${pcnModuleList}</ul>
+        </div>
+      </aside>
+    </div>`, { id: "capital-network", extraClass: "dossier-section" });
+
+  const dossier02 = band("slate", `<div class="split-5-7">
+      <div class="routing-ledger">
+        <div class="routing-ledger__head">Direct Lending Pathways</div>
+        <ul>
+          <li><a href="/financing-scenarios"><span><strong>Sponsors &amp; Borrowers ($2M+)</strong><small>Structured bridge, construction &amp; commercial scenarios</small></span>${arrow(false)}</a></li>
+          <li><a href="/capital-providers"><span><strong>Lenders, Funds &amp; Family Offices</strong><small>Confidential buy-box criteria &amp; directory alignment</small></span>${arrow(false)}</a></li>
+          <li><a href="${escape(privateInvestors.destination)}"${externalAttrs}><span><strong>Private Investors</strong><small>Real estate secured lending overview &amp; evaluation</small></span>${arrow(true)}</a></li>
+        </ul>
+        <div class="routing-ledger__foot">
+          ${textLink("/credit-criteria", "Credit criteria")}
+          ${textLink("/how-it-works", "Five-step process")}
+        </div>
+      </div>
+      <div class="dossier-copy">
+        <span class="dossier-status">02 · Developing Initiative</span>
+        <h2>${escape(dlBiz.name)}</h2>
+        <p>${escape(dlBiz.description)}</p>
+        <p>Current inquiries are handled through a direct, human-led capital-relationship desk with clear regulatory boundaries—no automated approvals, custody of funds, or unlicensed referral fees.</p>
+        <div class="action-row">
+          <a class="corp-btn" href="${escape(dlBiz.destination)}">${escape(dlBiz.label)} ${arrow(false)}</a>
+          ${textLink("/disclosures", "Regulatory boundaries")}
+        </div>
+      </div>
+    </div>`, { id: "direct-lending", extraClass: "dossier-section" });
+
+  const dossier03 = band("white", `<div class="split-7-5">
+      <div class="dossier-copy">
+        <span class="dossier-status">03 · Educational Initiative</span>
+        <h2>${escape(ppnBiz.name)}</h2>
+        <p>${escape(ppnBiz.description)}</p>
+        <div class="action-row">
+          <a class="corp-btn corp-btn--secondary" href="${escape(ppnBiz.destination)}"${externalAttrs}>${escape(ppnBiz.label)} ${arrow(true)}</a>
+        </div>
+      </div>
+      <aside class="scope-ledger" aria-label="Pegasus Private Network scope boundaries">
+        <h3>In Scope</h3>
+        <ul>
+          <li>Real-world asset (RWA) structural frameworks</li>
+          <li>Future digital asset infrastructure research</li>
+          <li>Public educational primers and concept documentation</li>
+        </ul>
+        <h3 class="scope-out">Out of Scope</h3>
+        <ul>
+          <li>No securities offering, solicitation, or token sale</li>
+          <li>No trading venue, exchange, or asset custody</li>
+          <li>No investment, legal, or tax advice</li>
+        </ul>
+      </aside>
+    </div>`, { id: "private-network", extraClass: "dossier-section" });
+
+  const matrixBand = band("navy-mid", `<div>
+      <p class="eyebrow">04 / Governance &amp; Separation</p>
+      <h2>Operating Structure Matrix</h2>
+    </div>
+    <div class="table-scroll">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th scope="col">Business Line</th>
+            <th scope="col">Classification</th>
+            <th scope="col">Primary Audience</th>
+            <th scope="col">Core Function</th>
+            <th scope="col">Destination</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pegasus Capital Network</td>
+            <td>Operating Platform</td>
+            <td>Lenders, sponsors, brokers, inspectors, infrastructure &amp; AI operators</td>
+            <td>Open business discovery, HMDA rankings, calculators, inspections &amp; live deal monitors</td>
+            <td>${textLink(pcnBiz.destination, "pegasuscapitalnetwork.com", true)}</td>
+          </tr>
+          <tr>
+            <td>Pegasus Direct Lending</td>
+            <td>Developing Initiative</td>
+            <td>Sponsors ($2M+), private credit funds, family offices &amp; private investors</td>
+            <td>Human-led capital relationships, criteria screening &amp; private credit alignment</td>
+            <td>${textLink(dlBiz.destination, "/direct-lending")}</td>
+          </tr>
+          <tr>
+            <td>Pegasus Private Network</td>
+            <td>Educational Initiative</td>
+            <td>Real estate operators &amp; institutional researchers</td>
+            <td>Educational materials on real-world asset structures and digital infrastructure</td>
+            <td>${textLink(ppnBiz.destination, "pegasusprivatenetwork.com", true)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="matrix-foot">Pegasus Capital Network is operated by Pegasus Lenders Group LLC. Affiliated or referenced operating platforms such as West Coast Capital Investment and California Residential Development Partners maintain separate legal roles and do not constitute a joint offering.</p>`, { id: "structure-matrix", extraClass: "dossier-section" });
+
+  const routingBand = band("white", `<div class="audience-strip">
+      <div class="audience-col">
+        <h3>Sponsors ($2M+)</h3>
+        <p>Submit a defined business-purpose financing scenario for human-led review by the Pegasus capital desk.</p>
+        ${textLink("/financing-scenarios", "Submit a financing scenario")}
+      </div>
+      <div class="audience-col">
+        <h3>Capital Providers</h3>
+        <p>Share your lending buy-box criteria and optionally verify your company listing on Pegasus Capital Network.</p>
+        ${textLink("/capital-providers", "Publish lending criteria")}
+      </div>
+      <div class="audience-col">
+        <h3>Strategic Partners</h3>
+        <p>Explore conference partnerships, institutional collaborations, and direct executive conversations.</p>
+        ${textLink("/partnerships", "Explore partnerships")}
+      </div>
+    </div>`, { compact: true });
+
+  return heading("Operating Architecture", "Businesses", "Three distinct initiatives under one holding structure—each with a defined mandate, operating boundary, and public destination.", jumpRail, "Businesses") +
+    dossier01 + dossier02 + dossier03 + matrixBand + routingBand;
+}
+
 const pages = [
   {
     key: "home",
@@ -396,20 +752,7 @@ const pages = [
     title: group.shortName,
     description: group.overview,
     sitemap: true,
-    body: `<div class="hero">
-      <p class="eyebrow">Corporate overview</p>
-      <h1 id="page-title">${escape(group.shortName)}</h1>
-      <p class="lead">${escape(group.overview)}</p>
-      <div class="hero-actions">
-        <a class="hero-btn hero-btn--gold" href="https://pegasuscapitalnetwork.com/?utm_source=pegasuslendersgroup&amp;utm_medium=hero"${externalAttrs}>Explore Pegasus Capital Network ${arrow(true)}</a>
-        <a class="hero-btn hero-btn--glass" href="/financing-scenarios">Direct Capital Desk ${arrow(false)}</a>
-      </div>
-    </div>
-    <div class="group-list">
-      <div class="group-intro"><h2>Our businesses</h2><p>A shared long-term direction. Distinct business lines.</p>${textLink("/about", "About the group")}</div>
-      <div><ul class="business-rows">${homeRows}</ul><div class="all-businesses">${textLink("/businesses", "View our businesses")}</div></div>
-    </div>
-    ${ecosystemScaleStrip()}`
+    body: buildHomeBody()
   },
   {
     key: "about",
@@ -418,25 +761,26 @@ const pages = [
     title: "The Group",
     description: "The corporate overview, purpose and principles of Pegasus Lenders Group LLC.",
     sitemap: true,
-    body: heading(group.name, "The Group", "A shared long-term direction. Distinct operating businesses.") +
-      contentGrid("Our approach", prose(
+    body: heading(group.name, "The Group", "A shared long-term direction. Distinct operating businesses.", "", "The Group") +
+      contentBand("Our approach", prose(
         paragraph("Pegasus Lenders Group is the corporate center of a developing ecosystem of business networks, real estate capital and financial platforms. Our purpose is to build enduring businesses through professional expertise, disciplined decision-making and meaningful commercial relationships.") +
         "<h2>How we are organized</h2>" +
-        paragraph("Each business line has a defined role and public destination. The group provides a common direction while respecting the distinct functions, actual capabilities and responsibilities of its operating platforms.") +
-        "<h2>Our principles</h2>" + principleList +
-        '<div class="action-row">' + textLink("/businesses", "Explore our businesses") + textLink("/leadership", "Leadership") + textLink("/disclosures", "Regulatory disclosures") + "</div>"
-      ))
+        paragraph("Each business line has a defined role and public destination. The group provides a common direction while respecting the distinct functions, actual capabilities and responsibilities of its operating platforms.")
+      ), "white") +
+      contentBand("Our principles", principlesGridHtml, "slate") +
+      contentBand("Stewardship & governance", prose(
+        paragraph("Pegasus Lenders Group is led with a long-term institutional view rooted in hands-on mortgage finance and Los Angeles residential development experience. Every public boundary and operating distinction is documented transparently.") +
+        '<div class="action-row">' + textLink("/businesses", "Operating architecture") + textLink("/leadership", "Leadership") + textLink("/development-experience", "Development experience") + textLink("/disclosures", "Regulatory disclosures") + "</div>"
+      ), "white")
   },
   {
     key: "businesses",
     file: "businesses.html",
     path: "/businesses",
     title: "Businesses",
-    description: "Explore the Pegasus business lines, their focus and official platforms.",
+    description: "Explore the Pegasus business lines, operating architecture, structure matrix, and official platforms.",
     sitemap: true,
-    body: heading("Our operations", "Businesses", "Each initiative has its own focus, while contributing to the broader Pegasus vision.") +
-      contentGrid("Business lines", businessDetails) +
-      ecosystemScaleStrip()
+    body: buildBusinessesBody()
   },
   {
     key: "direct-lending",
@@ -447,9 +791,9 @@ const pages = [
     description: "Explore Pegasus Direct Lending for private investors, submit a structured financing request or find lending tools on Pegasus Capital Network.",
     sitemap: true,
     body: heading("Businesses / Private real estate credit", "Pegasus Direct Lending", "Submit a financing request, explore lending tools or learn how private investors can evaluate a real estate loan.",
-        '<div class="investor-jump">' + textLink("#private-investors", "For private investors") + '</div>') +
-      financingTracks(true) +
-      contentGrid("Capital relationships",
+        '<div class="investor-jump">' + textLink("#private-investors", "For private investors") + '</div>', "Businesses / Direct Lending") +
+      band("slate", financingTracks(true), { compact: true }) +
+      contentBand("Capital relationships",
         prose(
           paragraph("Pegasus Direct Lending is being developed around real estate finance, hands-on development experience, and long-term institutional capital relationships. Current business-purpose financing inquiries and lender buy-box submissions continue through the Pegasus capital-relationship desk.") +
           '<div class="action-row">' +
@@ -458,7 +802,7 @@ const pages = [
             textLink("/how-it-works", "How the desk works") +
           "</div>" +
           '<div class="callout-box"><h3>Regulatory &amp; disclosure notice</h3><p>No securities offering, investment solicitation, loan commitment, automated approval, or unlicensed referral or success-fee arrangement is made through this website. Pegasus Lenders Group LLC is not a bank, depository institution, registered broker-dealer, investment adviser, crowdfunding portal, or mortgage loan originator. Any activity requiring licensing or registration is performed by the appropriate licensed party. Review our <a class="inline-link" href="/disclosures">Disclosures</a>.</p></div>'
-        )
+        ), "white"
       )
   },
   {
@@ -466,23 +810,31 @@ const pages = [
     file: "leadership.html",
     path: "/leadership",
     title: "Leadership",
+    active: "about",
     description: "Leadership and founding experience of Anatoliy Kanevsky at Pegasus Lenders Group LLC.",
     sitemap: true,
     extraSchemas: [founderSchema],
-    body: heading("Leadership", "Leadership", "The ambition to create an institution that extends beyond any individual project.") +
-      contentGrid("Founder", prose(
-        `<div class="profile-head"><strong>${escape(founderProfile.name)}</strong><span>${escape(founderProfile.roleLabel)}</span></div>` +
-        paragraph("Anatoliy Kanevsky brings more than two decades of experience across mortgage finance and real estate development. His professional perspective is informed by practical work, changing market cycles and the responsibilities that come with building real businesses.") +
-        "<h2>Founder’s perspective</h2>" +
-        paragraph("Pegasus is being developed from a conviction that enduring businesses are built through sound judgment, integrity and genuine professional relationships. Its long-term direction is to bring together people who contribute their expertise, independent thinking and willingness to take responsibility.") +
-        paragraph("The aim is to build a structure that can create lasting value beyond any single transaction, project or individual.") +
-        '<div class="action-row">' +
+    body: heading("The Group / Stewardship", "Leadership", "The ambition to create an institution that extends beyond any individual project.", "", "The Group / Leadership") +
+      band("white", `<div class="split-5-7">
+        <div>
+          <div class="profile-head"><strong>${escape(founderProfile.name)}</strong><span>${escape(founderProfile.roleLabel)}</span></div>
+          <p class="pull-quote">Enduring institutions are built through sound judgment, real execution, and accountable professional relationships.</p>
+        </div>
+        ${prose(
+          paragraph("Anatoliy Kanevsky brings more than two decades of experience across mortgage finance and real estate development. His professional perspective is informed by practical work, changing market cycles and the responsibilities that come with building real businesses.") +
+          "<h2>Founder’s perspective</h2>" +
+          paragraph("Pegasus is being developed from a conviction that enduring businesses are built through sound judgment, integrity and genuine professional relationships. Its long-term direction is to bring together people who contribute their expertise, independent thinking and willingness to take responsibility.") +
+          paragraph("The aim is to build a structure that can create lasting value beyond any single transaction, project or individual.")
+        )}
+      </div>`) +
+      contentBand("Execution & press", prose(
+        '<div class="action-row" style="margin-top:0">' +
           textLink("/development-experience", "Selected development experience") +
           textLink("/press-and-media", "Press bio & speaking topics") +
           textLink(founderProfile.linkedin, "LinkedIn profile", true) +
           textLink(founderProfile.youtube, "Pegasus News on YouTube", true) +
         "</div>"
-      ))
+      ), "slate", { compact: true })
   },
   {
     key: "press-and-media",
@@ -492,38 +844,48 @@ const pages = [
     description: "Executive biographies, speaking topics, Pegasus News YouTube channel, brand overview and conference media inquiries for Pegasus Lenders Group LLC.",
     sitemap: true,
     extraSchemas: [founderSchema],
-    body: heading("Press, Speaking & Partnerships", "Press & Media", "Executive bios, speaking topics, Pegasus News programming, brand overview and conference media inquiries.") +
-      contentGrid("Executive bio", prose(
-        `<div class="profile-head"><strong>${escape(founderProfile.name)}</strong><span>${escape(founderProfile.roleLabel)}</span></div>` +
-        `<div class="bio-block"><p class="bio-block__label">50-word biography</p><p>${escape(founderProfile.bio50)}</p></div>` +
-        `<div class="bio-block"><p class="bio-block__label">150-word biography</p><p>${escape(founderProfile.bio150)}</p></div>` +
-        '<div class="action-row">' +
-          textLink("/leadership", "Leadership overview") +
-          textLink("/development-experience", "Development execution proof") +
-          textLink(founderProfile.linkedin, "LinkedIn", true) +
-        "</div>"
-      )) +
-      contentGrid("Speaking topics", prose(
-        paragraph("Anatoliy Kanevsky speaks at institutional real estate credit, private lending, and digital infrastructure conferences on practical market execution and capital formation.") +
-        speakingList
-      ), "section-block") +
-      contentGrid("Pegasus News", prose(
-        "<h2>Pegasus News on YouTube</h2>" +
-        paragraph("Pegasus News delivers executive interviews, conference floor coverage, and market commentary across private real estate credit, construction execution, and digital infrastructure finance.") +
-        '<div class="action-row">' +
-          textLink(founderProfile.youtube, "Visit Pegasus News YouTube channel", true) +
-          textLink("https://youtu.be/JOvxuvzWVqc", "Watch Pegasus Capital Network introduction", true) +
-          textLink("/events/metro-connect-2027", "Metro Connect USA 2027 hub") +
-        "</div>"
-      ), "section-block") +
-      contentGrid("Brand summary", prose(
-        '<ul class="plain-list">' +
-          '<li><h3>Pegasus Lenders Group LLC (PLG)</h3><p style="font-weight:400;color:var(--body);font-size:15px;line-height:1.65">Corporate parent brand, institutional leadership, press desk, and human-led capital-relationship desk for structured $2M+ scenarios and lender buy boxes.</p></li>' +
-          '<li><h3>Pegasus Capital Network (PCN)</h3><p style="font-weight:400;color:var(--body);font-size:15px;line-height:1.65">Open industry platform operated by Pegasus Lenders Group LLC featuring 2,900+ indexed companies across 47+ U.S. states, 179+ lending programs, loan calculators, the live Infrastructure Deal Monitor, and Construction Inspections.</p></li>' +
-          '<li><h3>Pegasus Private Network (PPN)</h3><p style="font-weight:400;color:var(--body);font-size:15px;line-height:1.65">Educational initiative focused on real-world asset concepts and future digital asset infrastructure frameworks. Informational only; no securities offering or trading.</p></li>' +
-        "</ul>"
-      ), "section-block") +
-      contentGrid("Media & conference inquiries", prose(
+    body: heading("Press, Speaking & Partnerships", "Press & Media", "Executive bios, speaking topics, Pegasus News programming, brand overview and conference media inquiries.", "", "Press & Media") +
+      contentBand("Executive bio",
+        `<div class="profile-head"><strong>${escape(founderProfile.name)}</strong><span>${escape(founderProfile.roleLabel)}</span></div>
+        <div class="bio-grid">
+          <div class="bio-block"><p class="bio-block__label">50-word biography</p><p>${escape(founderProfile.bio50)}</p></div>
+          <div class="bio-block"><p class="bio-block__label">150-word biography</p><p>${escape(founderProfile.bio150)}</p></div>
+        </div>
+        <div class="action-row">
+          ${textLink("/leadership", "Leadership overview")}
+          ${textLink("/development-experience", "Development execution proof")}
+          ${textLink(founderProfile.linkedin, "LinkedIn", true)}
+        </div>`, "white"
+      ) +
+      contentBand("Speaking topics",
+        `<p class="lead-copy">Anatoliy Kanevsky speaks at institutional real estate credit, private lending, and digital infrastructure conferences on practical market execution and capital formation.</p>${speakingGridHtml}`, "slate"
+      ) +
+      band("navy", `<div class="split-7-5">
+        <div>
+          <p class="eyebrow">Pegasus News · Video &amp; Interviews</p>
+          <h2>Pegasus News on YouTube</h2>
+          <p class="lead-copy" style="margin-top:16px">Pegasus News delivers executive interviews, conference floor coverage, and market commentary across private real estate credit, construction execution, and digital infrastructure finance.</p>
+          <div class="action-row">
+            ${textLink(founderProfile.youtube, "Visit Pegasus News YouTube channel", true)}
+            ${textLink("https://youtu.be/JOvxuvzWVqc", "Watch Pegasus Capital Network introduction", true)}
+            ${textLink("/events/metro-connect-2027", "Metro Connect USA 2027 hub")}
+          </div>
+        </div>
+        <div class="desk-col" style="padding:24px 0 0;border-top-color:var(--gold)">
+          <div class="desk-kicker">Conference &amp; Press Coverage</div>
+          <h3>${escape(leadEvent.name)}</h3>
+          <p>${escape(leadEvent.conferenceDates)} · ${escape(leadEvent.location)}. On-site leadership availability ${escape(leadEvent.onsiteDates)}.</p>
+          ${textLink(leadEvent.path, "Schedule an on-site interview")}
+        </div>
+      </div>`) +
+      contentBand("Brand summary",
+        `<div class="brand-grid">
+          <div class="brand-col"><h3>Pegasus Lenders Group LLC (PLG)</h3><p>Corporate parent brand, institutional leadership, press desk, and human-led capital-relationship desk for structured $2M+ scenarios and lender buy boxes.</p></div>
+          <div class="brand-col"><h3>Pegasus Capital Network (PCN)</h3><p>Open industry platform operated by Pegasus Lenders Group LLC featuring 2,900+ indexed companies across 47+ U.S. states, 179+ lending programs, loan calculators, the live Infrastructure Deal Monitor, and Construction Inspections.</p></div>
+          <div class="brand-col"><h3>Pegasus Private Network (PPN)</h3><p>Educational initiative focused on real-world asset concepts and future digital asset infrastructure frameworks. Informational only; no securities offering or trading.</p></div>
+        </div>`, "white"
+      ) +
+      contentBand("Media & conference inquiries", prose(
         paragraph("For conference media partnerships, keynote or panel invitations, press requests, and approved high-resolution brand marks, contact our partnerships desk directly.") +
         `<p><a class="contact-email" href="mailto:${escape(group.partnershipsEmail)}">${escape(group.partnershipsEmail)}</a></p>` +
         `<p><a class="contact-email" href="tel:${group.phone}">${group.phoneLabel}</a></p>` +
@@ -532,7 +894,7 @@ const pages = [
           textLink("/events/metro-connect-2027", "Metro Connect USA 2027 meetings") +
           textLink("/contact", "Submit a structured inquiry") +
         "</div>"
-      ), "section-block")
+      ), "slate", { compact: true })
   },
   {
     key: "insights",
@@ -541,8 +903,19 @@ const pages = [
     title: "Insights",
     description: "Public perspectives, videos and network publications from Pegasus.",
     sitemap: true,
-    body: heading("Pegasus Perspectives", "Insights", "Perspectives on capital, business, technology and the real economy.") +
-      contentGrid("Media and publications", newsIndex)
+    body: heading("Pegasus Perspectives", "Insights", "Perspectives on capital, business, technology and the real economy.", "", "Insights") +
+      band("white", `<div class="split-4-8">
+        <div>
+          <p class="eyebrow">Featured Perspective</p>
+          <p class="persp-meta">${escape(leadArticle.category)} · ${escape(leadArticle.dateLabel)}</p>
+        </div>
+        <div class="persp-lead">
+          <h2>${escape(leadArticle.title)}</h2>
+          <p>${escape(leadArticle.summary)}</p>
+          ${textLink(articlePath(leadArticle), "Read full perspective")}
+        </div>
+      </div>`) +
+      contentBand("Media and publications", newsIndex, "slate")
   },
   {
     key: "partnerships",
@@ -551,17 +924,19 @@ const pages = [
     title: "Partnerships",
     description: "Strategic and professional collaboration with Pegasus Lenders Group.",
     sitemap: true,
-    body: heading("Working with Pegasus", "Partnerships", "For professionals who want to build lasting business relationships.") +
-      contentGrid("Collaboration", prose(
-        paragraph("We welcome experienced professionals and organizations that want to contribute to the development of long-term businesses. We value knowledge, independent thinking, existing professional relationships and the ability to execute.") +
-        "<h2>Areas of collaboration</h2>" + partnerList +
-        '<p style="margin-top:22px">' + escape("Every relationship begins with a substantive discussion about the opportunity, the contribution of each party and the responsibilities involved. Any commercial arrangements are subject to appropriate written agreements and applicable requirements.") + "</p>" +
+    body: heading("Working with Pegasus", "Partnerships", "For professionals who want to build lasting business relationships.", "", "Partnerships") +
+      contentBand("Collaboration", prose(
+        paragraph("We welcome experienced professionals and organizations that want to contribute to the development of long-term businesses. We value knowledge, independent thinking, existing professional relationships and the ability to execute.")
+      ), "white", { compact: true }) +
+      contentBand("Areas of collaboration", partnerGridHtml, "slate") +
+      contentBand("How we engage", prose(
+        paragraph("Every relationship begins with a substantive discussion about the opportunity, the contribution of each party and the responsibilities involved. Any commercial arrangements are subject to appropriate written agreements and applicable requirements.") +
         '<div class="action-row">' +
           textLink("/contact", "Contact the group") +
           textLink("/press-and-media", "Conference & media partnerships") +
           textLink("/events/metro-connect-2027", "Metro Connect USA 2027") +
         "</div>"
-      ))
+      ), "white", { compact: true })
   },
   {
     key: "contact",
@@ -571,23 +946,26 @@ const pages = [
     description: "Corporate, institutional capital, media and strategic partnership inquiries for Pegasus Lenders Group LLC.",
     sitemap: true,
     includeScript: true,
-    body: heading(group.name, "Contact", "Corporate, institutional capital, media and strategic partnership inquiries.") +
-      contentGrid("Direct channels", prose(
-        `<ul class="meta-list">
-          <li><strong>General &amp; Corporate</strong><a class="contact-email" href="mailto:${escape(group.email)}">${escape(group.email)}</a></li>
-          <li><strong>Press &amp; Conferences</strong><a class="contact-email" href="mailto:${escape(group.partnershipsEmail)}">${escape(group.partnershipsEmail)}</a></li>
-          <li><strong>Telephone</strong><a class="contact-email" href="tel:${group.phone}">${group.phoneLabel}</a></li>
-        </ul>` +
-        '<div class="action-row">' +
-          textLink("/financing-scenarios", "Financing scenario intake") +
-          textLink("/capital-providers", "Publish lending criteria") +
-          textLink("/press-and-media", "Press & Media kit") +
-        "</div>"
-      )) +
-      contentGrid("Corporate inquiry routing",
-        corporateInquiryForm(),
-        "section-block"
-      )
+    body: heading(group.name, "Contact", "Corporate, institutional capital, media and strategic partnership inquiries.", "", "Contact") +
+      band("white", `<div class="split-5-7">
+        <div>
+          <p class="eyebrow">Direct Channels</p>
+          <ul class="meta-list">
+            <li><strong>General &amp; Corporate</strong><a class="contact-email" href="mailto:${escape(group.email)}">${escape(group.email)}</a></li>
+            <li><strong>Press &amp; Conferences</strong><a class="contact-email" href="mailto:${escape(group.partnershipsEmail)}">${escape(group.partnershipsEmail)}</a></li>
+            <li><strong>Telephone</strong><a class="contact-email" href="tel:${group.phone}">${group.phoneLabel}</a></li>
+          </ul>
+          <div class="action-row">
+            ${textLink("/financing-scenarios", "Financing scenario intake")}
+            ${textLink("/capital-providers", "Publish lending criteria")}
+            ${textLink("/press-and-media", "Press & Media kit")}
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Corporate Inquiry Routing</p>
+          ${corporateInquiryForm()}
+        </div>
+      </div>`)
   },
   {
     key: "capital-providers",
@@ -599,8 +977,8 @@ const pages = [
     description: "Private lenders and real estate capital providers can publish their lending criteria for confidential, criteria-based opportunity matching.",
     sitemap: true,
     includeScript: true,
-    body: heading("Capital Providers", "Publish your lending criteria.", "Tell Pegasus what you want to fund. We use your criteria to evaluate institutional fit—and optionally verify your public company profile on Pegasus Capital Network.") +
-      contentGrid("Dual-track lender paths",
+    body: heading("Capital Providers", "Publish your lending criteria.", "Tell Pegasus what you want to fund. We use your criteria to evaluate institutional fit—and optionally verify your public company profile on Pegasus Capital Network.", "", "Businesses / Capital Providers") +
+      contentBand("Dual-track lender paths",
         `<div class="track-grid">
           <article class="track-card track-card--primary">
             <p class="eyebrow">Track 1 · PLG Direct Desk</p>
@@ -631,11 +1009,11 @@ const pages = [
         `<div class="check-grid">
           <div><h3>What we capture</h3><ul class="check-list"><li>Markets and states</li><li>Loan or check range</li><li>Property types</li><li>Maximum leverage</li><li>Term and lien position</li></ul></div>
           <div><h3>What you receive</h3><ul class="check-list"><li>Defined property and purpose</li><li>Capital requirement and timing</li><li>Sponsor and execution context</li><li>Exit or repayment pathway</li><li>Direct human-led discussion</li></ul></div>
-        </div>`
+        </div>`, "white"
       ) +
-      contentGrid("Capital provider profile",
+      contentBand("Capital provider profile",
         `<div id="criteria-form">${capitalProviderForm("Website", true)}</div>`,
-        "section-block"
+        "slate"
       )
   },
   {
@@ -648,18 +1026,18 @@ const pages = [
     description: "Submit a concise real estate financing scenario for individual review across bridge, construction, acquisition, rehabilitation, multifamily, and commercial capital.",
     sitemap: true,
     includeScript: true,
-    body: heading("Sponsors & Borrowers", "Submit a defined financing scenario.", "Choose the right path for your capital request: structured institutional scenarios ($2M+) for the PLG direct desk, or self-serve calculators and live directory matching on Pegasus Capital Network.") +
-      contentGrid("Dual-track triage",
+    body: heading("Sponsors & Borrowers", "Submit a defined financing scenario.", "Choose the right path for your capital request: structured institutional scenarios ($2M+) for the PLG direct desk, or self-serve calculators and live directory matching on Pegasus Capital Network.", "", "Businesses / Financing Scenarios") +
+      contentBand("Dual-track triage",
         financingTracks(false) +
         `<div class="check-grid">
           <div><h3>Strong submissions include</h3><ul class="check-list"><li>Property and location</li><li>Purpose and requested amount</li><li>Current basis and existing debt</li><li>Sponsor experience</li><li>Closing timeline and exit</li></ul></div>
           <div><h3>Do not submit here</h3><ul class="check-list"><li>Tax returns or bank statements</li><li>Government identification</li><li>Account or Social Security numbers</li><li>Confidential legal documents</li><li>Unredacted borrower records</li></ul></div>
-        </div>`
+        </div>`, "white"
       ) +
-      contentGrid("Direct desk intake ($2M+)",
+      contentBand("Direct desk intake ($2M+)",
         `<div id="scenario-form">${financingScenarioForm()}</div>` +
         '<div class="callout-box"><h3>Important boundaries</h3><p>Submission is not a loan application, approval, commitment, securities offering, or promise of financing. Pegasus Lenders Group LLC does not charge unlicensed referral or success fees and is not a bank, broker-dealer, investment adviser, or mortgage loan originator. See full <a class="inline-link" href="/disclosures">Disclosures</a>.</p></div>',
-        "section-block"
+        "slate"
       )
   },
   {
@@ -671,8 +1049,8 @@ const pages = [
     active: "businesses",
     description: "How Pegasus Lenders Group reviews private real estate credit scenarios: collateral, basis, leverage, sponsor experience, timing, and exit.",
     sitemap: true,
-    body: heading("Private Credit Criteria", "What comes before a capital conversation.", "Every scenario is reviewed individually. These are screening factors, not published lending guidelines or a commitment to fund.") +
-      contentGrid("Capital focus",
+    body: heading("Private Credit Criteria", "What comes before a capital conversation.", "Every scenario is reviewed individually. These are screening factors, not published lending guidelines or a commitment to fund.", "", "Businesses / Credit Criteria") +
+      contentBand("Capital focus",
         `<div class="factor-grid">
           <article class="factor-item"><span class="factor-num">01</span><h3>Bridge</h3><p>Time-sensitive acquisition, transition, or payoff scenarios.</p></article>
           <article class="factor-item"><span class="factor-num">02</span><h3>Construction</h3><p>Ground-up, completion, and substantial rehabilitation capital.</p></article>
@@ -680,9 +1058,9 @@ const pages = [
           <article class="factor-item"><span class="factor-num">04</span><h3>Multifamily</h3><p>Apartment acquisition, repositioning, renovation, and recapitalization.</p></article>
           <article class="factor-item"><span class="factor-num">05</span><h3>Commercial</h3><p>Selected owner-user, investment, mixed-use, and transitional assets.</p></article>
           <article class="factor-item"><span class="factor-num">06</span><h3>Structured Capital</h3><p>Preferred or project-specific structures reviewed individually.</p></article>
-        </div>`
+        </div>`, "white"
       ) +
-      contentGrid("Screening factors",
+      contentBand("Screening factors",
         `<div class="factor-grid">
           <article class="factor-item"><span class="factor-num">01</span><h3>Collateral</h3><p>Asset type, location, condition, title, and marketability.</p></article>
           <article class="factor-item"><span class="factor-num">02</span><h3>Basis</h3><p>Purchase price, current investment, budget, and verified uses.</p></article>
@@ -695,8 +1073,7 @@ const pages = [
           textLink("/financing-scenarios", "Submit a financing scenario") +
           textLink("/capital-providers", "Publish your lending criteria") +
           textLink("/how-it-works", "How the process works") +
-        "</div>",
-        "section-block"
+        "</div>", "slate"
       )
   },
   {
@@ -708,17 +1085,17 @@ const pages = [
     active: "businesses",
     description: "A direct, human-led process connecting defined real estate financing scenarios with relevant private capital relationships.",
     sitemap: true,
-    body: heading("How It Works", "Direct relationships. Defined steps.", "Pegasus is not a public securities marketplace, automated approval system, or payment platform.") +
-      contentGrid("Five-step review",
+    body: heading("How It Works", "Direct relationships. Defined steps.", "Pegasus is not a public securities marketplace, automated approval system, or payment platform.", "", "Businesses / How It Works") +
+      contentBand("Five-step review",
         `<div class="factor-grid">
           <article class="factor-item"><span class="factor-num">01</span><h3>Introduce</h3><p>A capital provider publishes criteria or a sponsor submits a defined scenario.</p></article>
           <article class="factor-item"><span class="factor-num">02</span><h3>Screen</h3><p>Pegasus reviews fit, missing facts, timing, and the appropriate relationship path.</p></article>
           <article class="factor-item"><span class="factor-num">03</span><h3>Match</h3><p>Only relevant criteria and scenarios advance to a direct conversation.</p></article>
           <article class="factor-item"><span class="factor-num">04</span><h3>Discuss</h3><p>The parties review structure, diligence needs, and whether to proceed.</p></article>
           <article class="factor-item"><span class="factor-num">05</span><h3>Document</h3><p>Any loan, investment, or project relationship is documented by the appropriate parties.</p></article>
-        </div>`
+        </div>`, "white"
       ) +
-      contentGrid("Boundaries",
+      contentBand("Boundaries",
         `<div class="check-grid">
           <div><h3>What this site does not do</h3><ul class="check-list"><li>No automatic loan approvals</li><li>No securities checkout</li><li>No custody of funds</li><li>No guaranteed matching</li></ul></div>
           <div><h3>Compliance guardrails</h3><ul class="check-list"><li>No investment advice</li><li>No public deal negotiation</li><li>No sensitive-document upload</li><li>No commitment through a form</li></ul></div>
@@ -727,8 +1104,7 @@ const pages = [
           textLink("/financing-scenarios", "Submit a financing scenario") +
           textLink("/capital-providers", "Publish lending criteria") +
           textLink("/disclosures", "Read disclosures") +
-        "</div>",
-        "section-block"
+        "</div>", "slate"
       )
   },
   {
@@ -737,14 +1113,14 @@ const pages = [
     path: "/development-experience",
     title: "Development Experience",
     fullTitle: "Development Experience — Pegasus Lenders Group",
-    active: "leadership",
-    description: "Selected development and construction experience through California Residential Development Partners in Los Angeles.",
+    active: "about",
+    description: "Selected Los Angeles residential development experience demonstrating hands-on construction and execution background behind Pegasus.",
     sitemap: true,
-    body: heading("Development Experience", "Proof of execution.", "Selected development and construction experience through California Residential Development Partners.") +
-      contentGrid("Selected projects",
+    body: heading("Real-World Execution", "Selected development experience.", "Pegasus is informed by hands-on residential development and construction execution in Los Angeles. These project references illustrate execution background, not a loan track record or investment offering.", "", "The Group / Development Experience") +
+      contentBand("Los Angeles projects",
         `<div class="proof-grid">
           <article class="proof-card">
-            <figure class="proof-card__media"><picture><source type="image/webp" srcset="/public/images/projects/hollyline/hollyline-aerial-960.webp 960w, /public/images/projects/hollyline/hollyline-aerial.webp 2048w"><img src="/public/images/projects/hollyline/hollyline-aerial.jpg" width="2048" height="1150" loading="lazy" alt="Completed 3802 Hollyline Avenue residence, Sherman Oaks"></picture></figure>
+            <figure class="proof-card__media"><picture><source type="image/webp" srcset="/public/images/projects/hollyline/hollyline-exterior-960.webp"><img src="/public/images/projects/hollyline/hollyline-exterior.jpg" width="1600" height="1066" loading="lazy" alt="3802 Hollyline Avenue completed residence, Sherman Oaks"></picture></figure>
             <div class="proof-card__body"><div class="proof-card__meta"><h2>3802 Hollyline Avenue</h2><span class="status-badge">Completed</span></div><p class="proof-card__place">Sherman Oaks, Los Angeles</p></div>
           </article>
           <article class="proof-card">
@@ -757,7 +1133,8 @@ const pages = [
           textLink("/leadership", "Leadership") +
           textLink("/press-and-media", "Press & Media") +
         "</div>" +
-        '<div class="callout-box"><p>Project references are limited proof of execution. Private ownership, financing, and non-public project information are not presented here, and this page is not a loan track record or investment offering.</p></div>'
+        '<div class="callout-box"><p>Project references are limited proof of execution. Private ownership, financing, and non-public project information are not presented here, and this page is not a loan track record or investment offering.</p></div>',
+        "white"
       )
   },
   {
@@ -771,8 +1148,8 @@ const pages = [
     sitemap: true,
     includeScript: true,
     extraSchemas: [aaplEventSchema],
-    body: heading("AAPL 2026 Archive · November 9–10 · Las Vegas", "Let’s compare criteria, not business cards.", "The November 9–10, 2026 conference has concluded. Share your lending criteria for a direct follow-up conversation.") +
-      contentGrid("Follow-up overview", prose(
+    body: heading("AAPL 2026 Archive · November 9–10 · Las Vegas", "Let’s compare criteria, not business cards.", "The November 9–10, 2026 conference has concluded. Share your lending criteria for a direct follow-up conversation.", "", "Partnerships / AAPL Archive") +
+      contentBand("Follow-up overview", prose(
         paragraph("Pegasus welcomes follow-up conversations with direct lenders, fund managers, family offices, servicers, and strategic partners across residential investment, multifamily, commercial, bridge, and construction capital.") +
         `<div class="check-grid">
           <div><h3>Bring your criteria</h3><ul class="check-list"><li>States and markets</li><li>Loan-size range</li><li>Property types</li><li>Leverage and lien position</li><li>Construction appetite</li></ul></div>
@@ -783,10 +1160,10 @@ const pages = [
           textLink("/events/metro-connect-2027", "Upcoming: Metro Connect USA 2027") +
           textLink("https://aaplonline.com/conference/", "AAPL conference details", true) +
         "</div>"
-      )) +
-      contentGrid("AAPL capital partner access",
+      ), "white") +
+      contentBand("AAPL capital partner access",
         `<div id="aapl-form">${capitalProviderForm("AAPL 2026", false)}</div>`,
-        "section-block"
+        "slate"
       )
   },
   {
@@ -797,8 +1174,8 @@ const pages = [
     fullTitle: "Privacy — Pegasus Lenders Group",
     description: "Privacy practices for inquiries submitted to Pegasus Lenders Group.",
     sitemap: true,
-    body: heading("Information Practices", "Privacy Policy", "Effective November 2, 2026.") +
-      contentGrid("Privacy practices", prose(
+    body: heading("Information Practices", "Privacy Policy", "Effective November 2, 2026.", "", "Legal / Privacy") +
+      contentBand("Privacy practices", prose(
         "<h2>Information we collect</h2>" +
         paragraph("We collect the business contact and scenario information that you choose to submit, together with basic source and attribution data such as landing page, referrer, and campaign parameters.") +
         "<h2>How we use it</h2>" +
@@ -809,7 +1186,7 @@ const pages = [
         `<p>You may request correction or deletion of information you submitted by contacting <a class="inline-link" href="mailto:${escape(group.email)}">${escape(group.email)}</a>, subject to legal and operational retention requirements.</p>` +
         "<h2>Security</h2>" +
         paragraph("No public website can guarantee absolute security. Do not submit account numbers, tax identifiers, government identification, bank statements, tax returns, or other sensitive records through these forms.")
-      ))
+      ), "white")
   },
   {
     key: "terms",
@@ -819,8 +1196,8 @@ const pages = [
     fullTitle: "Terms — Pegasus Lenders Group",
     description: "Website terms for Pegasus Lenders Group.",
     sitemap: true,
-    body: heading("Website Use", "Terms of Use", "Effective November 2, 2026.") +
-      contentGrid("Website terms", prose(
+    body: heading("Website Use", "Terms of Use", "Effective November 2, 2026.", "", "Legal / Terms") +
+      contentBand("Website terms", prose(
         "<h2>Informational website</h2>" +
         paragraph("This website provides general business information and a channel for requesting direct contact. It does not create a lender-borrower, broker-client, advisory, fiduciary, partnership, joint-venture, or investment relationship.") +
         "<h2>No commitment</h2>" +
@@ -831,7 +1208,7 @@ const pages = [
         paragraph("Users are responsible for obtaining independent legal, tax, financial, lending, securities, and other professional advice.") +
         "<h2>Acceptable use</h2>" +
         paragraph("Do not submit unlawful, misleading, confidential third-party, malicious, or sensitive personal information through the website.")
-      ))
+      ), "white")
   },
   {
     key: "disclosures",
@@ -841,8 +1218,8 @@ const pages = [
     fullTitle: "Disclosures — Pegasus Lenders Group",
     description: "Important private credit, investment, licensing, and website disclosures for Pegasus Lenders Group.",
     sitemap: true,
-    body: heading("Important Information", "Disclosures", "Effective November 2, 2026.") +
-      contentGrid("Regulatory disclosures", prose(
+    body: heading("Important Information", "Disclosures", "Effective November 2, 2026.", "", "Legal / Disclosures") +
+      contentBand("Regulatory disclosures", prose(
         "<h2>Private credit</h2>" +
         paragraph("Pegasus Lenders Group LLC provides a relationship and information channel for individually reviewed business-purpose real estate capital scenarios. It does not promise that financing is available or that any party will review, accept, or fund a scenario.") +
         "<h2>Licensing and regulated activity</h2>" +
@@ -853,7 +1230,7 @@ const pages = [
         paragraph("Nothing on this website is investment, legal, tax, accounting, or financial advice. Investments and private loans involve risk, including loss of principal, illiquidity, collateral loss, construction risk, and delay.") +
         "<h2>Affiliated and separate platforms</h2>" +
         paragraph("Pegasus Capital Network is a membership networking service operated by Pegasus Lenders Group LLC. West Coast Capital Investment and California Residential Development Partners are separate platforms with distinct roles. References do not create a joint offering or guarantee participation.")
-      ))
+      ), "white")
   },
   {
     key: "thank-you",
@@ -865,14 +1242,14 @@ const pages = [
     robots: "noindex,nofollow",
     sitemap: false,
     body: heading("Introduction Received", "Thank you.", "Pegasus will review the information and respond when there is a credible basis for a direct conversation.") +
-      contentGrid("Next steps", prose(
+      contentBand("Next steps", prose(
         '<div class="callout-box"><h2>No commitment has been created.</h2><p>Your submission is a request for business contact only. Do not send sensitive documents unless a secure process is provided later.</p></div>' +
         '<div class="action-row">' +
           textLink("/", "Return home") +
           textLink("/businesses", "Explore our businesses") +
           textLink("https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=thank_you", "Explore Pegasus Capital Network", true) +
         "</div>"
-      ))
+      ), "white")
   },
   {
     key: "not-found",
@@ -884,14 +1261,14 @@ const pages = [
     robots: "noindex,nofollow",
     sitemap: false,
     body: heading("404", "Page not found.", "The page you requested is unavailable or has moved.") +
-      contentGrid("Navigation", prose(
+      contentBand("Navigation", prose(
         paragraph("Use the links below to return to the corporate overview, review our business lines, or contact Pegasus Lenders Group.") +
         '<div class="action-row">' +
           textLink("/", "Return home") +
           textLink("/businesses", "Businesses") +
           textLink("/contact", "Contact") +
         "</div>"
-      ))
+      ), "white")
   }
 ];
 
@@ -926,26 +1303,28 @@ for (const event of conferenceHubs) {
       },
       organizer: { "@id": group.domain + "/#organization" }
     }],
-    body: heading(event.eyebrow, event.name, event.lead) +
-      contentGrid("Conference schedule", prose(
-        `<ul class="meta-list">
-          <li><strong>Conference Dates</strong><span>${escape(event.conferenceDates)}</span></li>
-          <li><strong>Location</strong><span>${escape(event.location)}</span></li>
-          <li><strong>On-Site Window</strong><span>${escape(event.onsiteDates)}</span></li>
-          <li><strong>Direct Desk</strong><a class="inline-link" href="mailto:${escape(group.partnershipsEmail)}">${escape(group.partnershipsEmail)}</a></li>
-        </ul>` +
-        "<h2>Focus areas</h2>" +
-        '<ul class="plain-list">' + event.focusPoints.map(item => "<li>" + escape(item) + "</li>").join("") + "</ul>" +
-        '<div class="action-row">' +
-          textLink(`https://pegasuscapitalnetwork.com/infrastructure?utm_source=pegasuslendersgroup&utm_medium=${event.slug}`, "Infrastructure Deal Monitor", true) +
-          textLink(`https://pegasuscapitalnetwork.com/media-kit?utm_source=pegasuslendersgroup&utm_medium=${event.slug}`, "PCN Media & Partner Kit", true) +
-          textLink("/press-and-media", "Executive bio & Press Room") +
-        "</div>"
-      )) +
-      contentGrid("Request an on-site meeting",
-        `<div id="meeting-form">${conferenceMeetingForm(event)}</div>`,
-        "section-block"
-      )
+    body: heading(event.eyebrow, event.name, event.lead, "", "Press & Media / " + event.name) +
+      band("slate", `<div class="fact-bar">
+        <div class="fact-cell"><strong>Conference Dates</strong><span>${escape(event.conferenceDates)}</span></div>
+        <div class="fact-cell"><strong>Location</strong><span>${escape(event.location)}</span></div>
+        <div class="fact-cell"><strong>On-Site Window</strong><span>${escape(event.onsiteDates)}</span></div>
+        <div class="fact-cell"><strong>Direct Desk</strong><a class="inline-link" href="mailto:${escape(group.partnershipsEmail)}">${escape(group.partnershipsEmail)}</a></div>
+      </div>`, { compact: true }) +
+      band("white", `<div class="split-5-7">
+        <div>
+          <p class="eyebrow">Focus Areas</p>
+          <ul class="plain-list">${event.focusPoints.map(item => "<li>" + escape(item) + "</li>").join("")}</ul>
+          <div class="action-row">
+            ${textLink(`https://pegasuscapitalnetwork.com/infrastructure?utm_source=pegasuslendersgroup&utm_medium=${event.slug}`, "Infrastructure Deal Monitor", true)}
+            ${textLink(`https://pegasuscapitalnetwork.com/media-kit?utm_source=pegasuslendersgroup&utm_medium=${event.slug}`, "PCN Media & Partner Kit", true)}
+            ${textLink("/press-and-media", "Executive bio & Press Room")}
+          </div>
+        </div>
+        <div id="meeting-form">
+          <p class="eyebrow">Request an On-Site Meeting</p>
+          ${conferenceMeetingForm(event)}
+        </div>
+      </div>`)
   });
 }
 
@@ -960,11 +1339,11 @@ for (const article of editorialArticles) {
     description: article.summary,
     lastmod: article.date,
     sitemap: true,
-    body: heading("Pegasus Perspectives", article.title, article.summary) +
-      contentGrid(article.category + " · " + article.dateLabel, prose(
+    body: heading("Pegasus Perspectives", article.title, article.summary, "", "Insights / Perspective") +
+      contentBand(article.category + " · " + article.dateLabel, prose(
         article.paragraphs.map(paragraph).join("") +
-        '<p style="margin-top:24px">' + textLink("/insights", "Back to insights") + "</p>"
-      ))
+        '<div class="action-row">' + textLink("/insights", "Back to insights") + "</div>"
+      ), "white")
   });
 }
 
@@ -985,6 +1364,7 @@ const machineReadable = `# Pegasus Lenders Group LLC
 
 ## Corporate pages
 ${navigation.map(n => "- " + group.domain + n.path + " — " + n.label).join("\n")}
+- ${group.domain}/leadership — Leadership
 
 ## Business lines
 ${businessLines.map(b => "- " + b.name + " — " + b.focus + " — " + (b.external ? b.destination : group.domain + b.destination)).join("\n")}

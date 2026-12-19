@@ -10,7 +10,7 @@ export const group = Object.freeze({
   phoneLabel: "(510) 686-6062",
   mark: "/assets/pegasus-corporate-mark-v1.png",
   socialImage: "/assets/pegasus-corporate-watermark-v1.png",
-  cssVersion: "11",
+  cssVersion: "12",
   scriptVersion: "20261212",
   overview: "A business group focused on real estate capital, business networks and the development of financial platforms.",
   lastUpdated: "2026-12-19"
@@ -108,9 +108,8 @@ export const ecosystemLinks = Object.freeze([
 export const navigation = Object.freeze([
   { key: "about", path: "/about", label: "The Group" },
   { key: "businesses", path: "/businesses", label: "Businesses" },
-  { key: "leadership", path: "/leadership", label: "Leadership" },
-  { key: "press-and-media", path: "/press-and-media", label: "Press & Media" },
   { key: "insights", path: "/insights", label: "Insights" },
+  { key: "press-and-media", path: "/press-and-media", label: "Press & Media" },
   { key: "partnerships", path: "/partnerships", label: "Partnerships" },
   { key: "contact", path: "/contact", label: "Contact" }
 ]);
