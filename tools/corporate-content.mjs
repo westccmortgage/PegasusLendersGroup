@@ -10,10 +10,10 @@ export const group = Object.freeze({
   phoneLabel: "(510) 686-6062",
   mark: "/assets/pegasus-corporate-mark-v1.png",
   socialImage: "/assets/pegasus-corporate-watermark-v1.png",
-  cssVersion: "10",
+  cssVersion: "11",
   scriptVersion: "20261212",
   overview: "A business group focused on real estate capital, business networks and the development of financial platforms.",
-  lastUpdated: "2026-12-12"
+  lastUpdated: "2026-12-19"
 });
 
 export const privateInvestors = Object.freeze({

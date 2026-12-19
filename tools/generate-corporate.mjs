@@ -117,7 +117,7 @@ ${canonical ? `  <meta property="og:url" content="${canonical}">\n` : ""}  <meta
   <link rel="icon" href="${group.mark}" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&amp;family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/corporate.css?v=${group.cssVersion}">
   <script type="application/ld+json">${JSON.stringify(schemas).replace(/</g, "\\u003c")}</script>
 </head>
@@ -400,6 +400,10 @@ const pages = [
       <p class="eyebrow">Corporate overview</p>
       <h1 id="page-title">${escape(group.shortName)}</h1>
       <p class="lead">${escape(group.overview)}</p>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn--gold" href="https://pegasuscapitalnetwork.com/?utm_source=pegasuslendersgroup&amp;utm_medium=hero"${externalAttrs}>Explore Pegasus Capital Network ${arrow(true)}</a>
+        <a class="hero-btn hero-btn--glass" href="/financing-scenarios">Direct Capital Desk ${arrow(false)}</a>
+      </div>
     </div>
     <div class="group-list">
       <div class="group-intro"><h2>Our businesses</h2><p>A shared long-term direction. Distinct business lines.</p>${textLink("/about", "About the group")}</div>
