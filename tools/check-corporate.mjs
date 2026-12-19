@@ -62,7 +62,8 @@ assert(css.includes("--ink:#111e2d") && css.includes("--white:#fff"), "Design to
 assert(css.includes(".mobile-nav[open] .mobile-links"), "Responsive navigation missing");
 assert(css.includes("@media(min-width:1600px)") && css.includes("aspect-ratio:3/1"), "Wide-screen architecture proportions missing");
 assert(css.includes("body::before") && css.includes("pegasus-corporate-watermark-v1.png"), "Original Pegasus mark missing");
-assert(exists("assets/corporate-architecture-v1.webp") && css.includes(".page.home::before"), "Homepage architecture background missing");
+assert(exists("assets/corporate-architecture-v1.webp") && css.includes(".market-tape") && css.includes(".front-grid") && css.includes(".editorial-plate"), "Homepage editorial broadsheet system missing");
+assert(read("index.html").includes("/assets/corporate-architecture-v1.webp"), "Homepage architectural plate image missing");
 
 const titles = new Set();
 for (const file of allHtmlFiles) {
