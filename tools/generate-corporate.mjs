@@ -34,6 +34,18 @@ function navLinks(active) {
     (item.key === active ? ' aria-current="page"' : "") + ">" + escape(item.label) + "</a>").join("\n      ");
 }
 
+function marketTape() {
+  const items = ecosystemMetrics.map(m => `<a class="tape-item" href="${escape(m.destination)}"${externalAttrs}><span class="tape-val">${escape(m.value)}</span><span class="tape-lbl">${escape(m.label)}</span></a>`).join("\n        ");
+  return `<div class="market-tape" role="region" aria-label="Pegasus verified operating footprint">
+    <div class="wrap tape-inner">
+      <div class="tape-metrics">
+        ${items}
+      </div>
+      <a class="tape-event" href="${escape(leadEvent.path)}"><span>Metro Connect USA · Feb 2027</span> ${arrow(false)}</a>
+    </div>
+  </div>`;
+}
+
 function header(active) {
   return `<header>
     <div class="wrap header-inner">
@@ -170,12 +182,13 @@ ${canonical ? `  <meta property="og:url" content="${canonical}">\n` : ""}  <meta
   <link rel="icon" href="${group.mark}" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&amp;family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/corporate.css?v=${group.cssVersion}">
   <script type="application/ld+json">${JSON.stringify(schemas).replace(/</g, "\\u003c")}</script>
 </head>
 <body class="${page.key === "home" ? "corporate-home" : "corporate-inner"}">
   <a class="skip" href="#main">Skip to content</a>
+  ${marketTape()}
   ${header(page.active || page.key)}
   <main id="main" tabindex="-1">
     <div class="page${page.key === "home" ? " home" : ""}">
@@ -476,116 +489,199 @@ const dlBiz = businessLines.find(b => b.id === "direct-lending");
 const ppnBiz = businessLines.find(b => b.id === "private-network");
 
 function buildHomeBody() {
-  const heroBand = `<section class="home-hero" aria-labelledby="page-title">
-      <div class="wrap">
-        <div class="home-hero__inner">
-          <p class="eyebrow">${escape(group.name)}</p>
+  const masthead = `<section class="home-masthead" aria-labelledby="page-title">
+      <div class="wrap masthead-grid">
+        <div class="masthead-title">
+          <p class="eyebrow">${escape(group.name)} · Corporate Overview</p>
           <h1 id="page-title">${escape(group.shortName)}</h1>
-          <p class="lead">${escape(group.overview)}</p>
-          <div class="hero-actions">
-            <a class="hero-btn hero-btn--gold" href="https://pegasuscapitalnetwork.com/?utm_source=pegasuslendersgroup&amp;utm_medium=hero"${externalAttrs}>Explore Pegasus Capital Network ${arrow(true)}</a>
-            <a class="hero-btn hero-btn--outline" href="/financing-scenarios">Direct Capital Desk ${arrow(false)}</a>
+          <p class="masthead-lead">${escape(group.overview)}</p>
+        </div>
+        <div class="masthead-desk">
+          <div class="masthead-actions">
+            <a class="corp-btn" href="https://pegasuscapitalnetwork.com/?utm_source=pegasuslendersgroup&amp;utm_medium=hero"${externalAttrs}>Explore Capital Network ${arrow(true)}</a>
+            <a class="corp-btn corp-btn--secondary" href="/financing-scenarios">Direct Capital Desk ${arrow(false)}</a>
+          </div>
+          <div class="masthead-meta">
+            <a href="tel:${group.phone}">${group.phoneLabel}</a>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:${escape(group.email)}">${escape(group.email)}</a>
           </div>
         </div>
       </div>
     </section>`;
 
-  const mandateBand = band("white", `<div class="split-4-8">
+  const pcnLinks = [
+    ...ecosystemLinks.map(l => ({ label: l.label, destination: l.destination })),
+    { label: "Loan Calculators", destination: "https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&utm_medium=ecosystem" }
+  ].map(l => `<a href="${escape(l.destination)}"${externalAttrs}>${escape(l.label)} ${arrow(true)}</a>`).join("\n              ");
+
+  const unitEntries = `<article class="unit-entry">
+            <div class="unit-entry__meta">
+              <span class="mono-tag">01</span>
+              <span class="status-tag status-tag--live">Operating Platform · Live</span>
+            </div>
+            <h3><a href="${escape(pcnBiz.destination)}"${externalAttrs}>${escape(pcnBiz.name)} ${arrow(true)}</a></h3>
+            <p>${escape(pcnBiz.description)}</p>
+            <div class="unit-entry__links">
+              ${pcnLinks}
+            </div>
+          </article>
+          <article class="unit-entry">
+            <div class="unit-entry__meta">
+              <span class="mono-tag">02</span>
+              <span class="status-tag">Developing Initiative</span>
+            </div>
+            <h3><a href="${escape(dlBiz.destination)}">${escape(dlBiz.name)} ${arrow(false)}</a></h3>
+            <p>${escape(dlBiz.description)}</p>
+            <div class="unit-entry__links">
+              <a href="/financing-scenarios">Structured Scenarios ($2M+) ${arrow(false)}</a>
+              <a href="/capital-providers">Capital Providers ${arrow(false)}</a>
+              <a href="${escape(privateInvestors.destination)}"${externalAttrs}>Private Investors ${arrow(true)}</a>
+            </div>
+          </article>
+          <article class="unit-entry">
+            <div class="unit-entry__meta">
+              <span class="mono-tag">03</span>
+              <span class="status-tag">Educational Initiative</span>
+            </div>
+            <h3><a href="${escape(ppnBiz.destination)}"${externalAttrs}>${escape(ppnBiz.name)} ${arrow(true)}</a></h3>
+            <p>${escape(ppnBiz.description)}</p>
+            <p class="unit-boundary">Educational RWA frameworks · No securities offering or trading</p>
+            <div class="unit-entry__links">
+              <a href="${escape(ppnBiz.destination)}"${externalAttrs}>Visit the platform ${arrow(true)}</a>
+            </div>
+          </article>`;
+
+  const deskLedgerRows = [
+    { val: "2,900+", label: "Lender Directory & 2025 HMDA Rankings", dest: "https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=home_ledger" },
+    { val: "179+", label: "Lending Programs & Loan Calculators", dest: "https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&utm_medium=home_ledger" },
+    { val: "Live", label: "Infrastructure Deal Monitor", dest: "https://pegasuscapitalnetwork.com/infrastructure?utm_source=pegasuslendersgroup&utm_medium=home_ledger" },
+    { val: "Active", label: "Construction Draw Inspections", dest: "https://pegasuscapitalnetwork.com/inspections?utm_source=pegasuslendersgroup&utm_medium=home_ledger" }
+  ].map(r => `<li><a href="${escape(r.dest)}"${externalAttrs}>
+                <span class="ledger-val">${escape(r.val)}</span>
+                <span class="ledger-lbl">${escape(r.label)}</span>
+                ${arrow(true)}
+              </a></li>`).join("\n              ");
+
+  const wireRows = mediaItems.slice(0, 4).map(m => `<li><a href="${escape(m.destination)}"${externalAttrs}>
+                <span class="wire-type">${escape(m.type)}</span>
+                <span class="wire-title">${escape(m.title)}</span>
+                ${arrow(true)}
+              </a></li>`).join("\n              ");
+
+  const frontBand = `<section class="band band--white front-band" aria-label="Operating businesses, capital desk, and perspectives">
+      <div class="wrap">
+        <div class="front-grid">
+          <div class="front-col front-col--units">
+            <div class="col-head">
+              <span class="col-head__kicker">01 / Operating Businesses</span>
+              ${textLink("/businesses", "Architecture")}
+            </div>
+            ${unitEntries}
+          </div>
+          <div class="front-col front-col--desk">
+            <div class="col-head">
+              <span class="col-head__kicker">02 / Capital Desk &amp; Tools</span>
+              ${textLink("/credit-criteria", "Credit criteria")}
+            </div>
+            <figure class="editorial-plate">
+              <img src="/assets/corporate-architecture-v1.webp" alt="Modern commercial real estate architecture" width="760" height="330">
+              <figcaption>Real Estate Capital · Construction · Infrastructure</figcaption>
+            </figure>
+            <div class="desk-block">
+              <p class="desk-block__kicker">Track 1 · PLG Direct Desk ($2M+)</p>
+              <h3>Human-led review for structured mandates.</h3>
+              <p>Ground-up construction, bridge, recapitalization, and commercial real-asset scenarios reviewed directly with confidential criteria-based alignment. No automated approvals or unlicensed referral fees.</p>
+              <div class="unit-entry__links">
+                <a href="/financing-scenarios">Submit a Scenario ($2M+) ${arrow(false)}</a>
+                <a href="/capital-providers">Publish Buy-Box ${arrow(false)}</a>
+              </div>
+            </div>
+            <div class="ledger-block">
+              <p class="desk-block__kicker">Track 2 · Self-Serve Platform Ledger</p>
+              <ul class="front-ledger">
+              ${deskLedgerRows}
+              </ul>
+            </div>
+          </div>
+          <div class="front-col front-col--wire">
+            <div class="col-head">
+              <span class="col-head__kicker">03 / Perspectives &amp; Wire</span>
+              ${textLink("/insights", "All insights")}
+            </div>
+            <article class="lead-story">
+              <div class="lead-story__meta">${escape(leadArticle.category)} · ${escape(leadArticle.dateLabel)}</div>
+              <h3><a href="${escape(articlePath(leadArticle))}">${escape(leadArticle.title)}</a></h3>
+              <p>${escape(leadArticle.summary)}</p>
+              ${textLink(articlePath(leadArticle), "Read perspective")}
+            </article>
+            <div class="wire-block">
+              <div class="wire-block__label">Media &amp; Platform Wire</div>
+              <ul class="wire-list">
+              ${wireRows}
+              </ul>
+            </div>
+            <aside class="forum-callout" aria-label="Upcoming conference engagement">
+              <p class="forum-callout__kicker">Upcoming · ${escape(leadEvent.conferenceDates)} · ${escape(leadEvent.location)}</p>
+              <h3>${escape(leadEvent.name)}</h3>
+              <p>Anatoliy Kanevsky on-site February 6–9, 2027 for digital infrastructure capital meetings and Pegasus News interviews.</p>
+              <a class="forum-callout__link" href="${escape(leadEvent.path)}">Conference Hub &amp; Meetings ${arrow(false)}</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+  const principlesStripHtml = '<div class="principles-strip">' + principles.map((p, idx) =>
+    `<article class="principle-item"><span class="principle-num">0${idx + 1}</span><h3>${escape(p.title)}</h3><p>${escape(p.explanation)}</p></article>`
+  ).join("") + "</div>";
+
+  const mandateBand = band("slate", `<div class="mandate-head">
       <div>
-        <p class="eyebrow">01 / Mandate</p>
+        <p class="eyebrow">04 / Mandate &amp; Governance</p>
         <h2>Built for long-term execution.</h2>
       </div>
-      <div>
+      <div class="mandate-copy">
         <p class="lead-copy">Pegasus Lenders Group is the corporate center of a developing ecosystem of business networks, private real estate credit initiatives, and financial platforms—grounded in practical underwriting, construction discipline, and durable commercial relationships.</p>
-        ${principlesGridHtml}
-        <div class="action-row">${textLink("/about", "About The Group")}${textLink("/disclosures", "Regulatory disclosures")}</div>
-      </div>
-    </div>`, { ariaLabel: "Corporate mandate and principles" });
-
-  const businessesBand = band("slate", `<div class="band-head">
-      <div>
-        <p class="eyebrow">02 / Operating Platform</p>
-        <h2>Our businesses</h2>
-      </div>
-      ${textLink("/businesses", "Explore operating architecture")}
-    </div>
-    <ul class="business-index">${homeBusinessRows}</ul>`, { ariaLabel: "Pegasus business lines" });
-
-  const capitalDeskBand = band("navy", `<div class="split-5-7">
-      <div>
-        <p class="eyebrow">03 / Capital Desk</p>
-        <h2>Direct relationships. Distinct paths.</h2>
-        <p class="lead-copy" style="margin-top:16px">Structured institutional scenarios ($2M+) are reviewed directly by the Pegasus capital-relationship desk, while open directory discovery and calculators run self-serve on Pegasus Capital Network.</p>
         <div class="action-row">
-          ${textLink("/financing-scenarios", "Submit a Scenario ($2M+)")}
-          ${textLink("/capital-providers", "Capital Provider Criteria")}
-          ${textLink("/direct-lending#private-investors", "Private Investors")}
+          ${textLink("/about", "About The Group")}
+          ${textLink("/leadership", "Leadership")}
+          ${textLink("/development-experience", "Development Experience")}
+          ${textLink("/disclosures", "Regulatory disclosures")}
         </div>
       </div>
-      <div class="desk-tracks">
-        <div class="desk-col">
-          <div class="desk-kicker">Track 1 · PLG Direct Desk</div>
-          <h3>Structured Scenarios ($2M+)</h3>
-          <p>Human-led review for ground-up construction, bridge, recapitalization, and commercial real-asset mandates.</p>
-          <ul>
-            <li>Confidential criteria-based alignment with funds and private lenders</li>
-            <li>No automated approvals or unlicensed referral fees</li>
-          </ul>
-          ${textLink("/credit-criteria", "Review credit criteria")}
+    </div>
+    ${principlesStripHtml}`, { compact: true, ariaLabel: "Corporate mandate and governance principles" });
+
+  const engagementBand = band("white", `<div class="audience-strip">
+      <div class="audience-col">
+        <span class="mono-tag">Institutional Capital</span>
+        <h3>Capital Providers &amp; Funds</h3>
+        <p>Share your lending buy-box criteria across bridge, construction, commercial, and multifamily mandates, with optional verification in the Pegasus Capital Network directory.</p>
+        ${textLink("/capital-providers", "Publish lending criteria")}
+      </div>
+      <div class="audience-col">
+        <span class="mono-tag">California Real Estate</span>
+        <h3>Private Investors</h3>
+        <p>${escape(privateInvestors.intro)}</p>
+        ${textLink(privateInvestors.destination, privateInvestors.action, true)}
+      </div>
+      <div class="audience-col audience-col--desk">
+        <span class="mono-tag">Executive &amp; Media Desk</span>
+        <h3>Corporate, Partnerships &amp; Press</h3>
+        <div class="desk-contacts">
+          <a href="mailto:${escape(group.email)}">${escape(group.email)}</a>
+          <a href="mailto:${escape(group.partnershipsEmail)}">${escape(group.partnershipsEmail)}</a>
+          <a href="tel:${group.phone}">${group.phoneLabel}</a>
         </div>
-        <div class="desk-col desk-col--alt">
-          <div class="desk-kicker">Track 2 · Capital Network</div>
-          <h3>Open Tools &amp; Directory</h3>
-          <p>Instant loan calculators, searchable lender directory, construction inspections, and live infrastructure deals.</p>
-          <ul>
-            <li>2,900+ indexed companies across 47+ U.S. states</li>
-            <li>Zero platform commissions or subscription paywalls</li>
-          </ul>
-          ${textLink("https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&utm_medium=home_desk", "Open Loan Calculators", true)}
+        <div class="action-row">
+          <a class="corp-btn" href="/contact">Submit Inquiry ${arrow(false)}</a>
+          ${textLink("/press-and-media", "Press & Media")}
         </div>
       </div>
-    </div>`, { ariaLabel: "Capital relationship desk" });
+    </div>`, { compact: true, ariaLabel: "Institutional engagement and corporate press desk" });
 
-  const dispatchRows = mediaItems.slice(0, 4).map(m => `<li><a href="${escape(m.destination)}"${externalAttrs}>
-      <span class="dispatch-type">${escape(m.type)}</span>
-      <span class="dispatch-title">${escape(m.title)}</span>
-      ${arrow(true)}
-    </a></li>`).join("");
-
-  const perspectivesBand = band("white", `<div class="split-7-5">
-      <div class="persp-lead">
-        <p class="eyebrow">04 / Perspectives</p>
-        <div class="persp-meta">${escape(leadArticle.category)} &nbsp;·&nbsp; ${escape(leadArticle.dateLabel)}</div>
-        <h2>${escape(leadArticle.title)}</h2>
-        <p>${escape(leadArticle.summary)}</p>
-        ${textLink(articlePath(leadArticle), "Read perspective")}
-      </div>
-      <div class="dispatch-col">
-        <div class="dispatch-head">
-          <span>Media &amp; Network Dispatches</span>
-          ${textLink("/insights", "All insights")}
-        </div>
-        <ul class="dispatch-list">${dispatchRows}</ul>
-      </div>
-    </div>`, { ariaLabel: "Perspectives and media dispatches" });
-
-  const forumBand = band("slate", `<div class="split-7-5">
-      <div>
-        <p class="eyebrow">Upcoming Engagement · ${escape(leadEvent.conferenceDates)}</p>
-        <h2>${escape(leadEvent.name)}</h2>
-        <p class="forum-note">${escape(leadEvent.location)} — ${escape(leadEvent.onsiteDates)}. Executive meetings across digital infrastructure finance, private credit, and Pegasus News interviews.</p>
-        <div class="action-row">${textLink(leadEvent.path, "View conference hub")}${textLink("/press-and-media", "Press & Media room")}</div>
-      </div>
-      <div class="forum-desk">
-        <p class="eyebrow">Corporate &amp; Press Desk</p>
-        <a class="contact-email" href="mailto:${escape(group.email)}">${escape(group.email)}</a>
-        <a class="contact-email" href="mailto:${escape(group.partnershipsEmail)}">${escape(group.partnershipsEmail)}</a>
-        <a class="contact-email" href="tel:${group.phone}">${group.phoneLabel}</a>
-        <div class="action-row"><a class="corp-btn" href="/contact">Submit Inquiry ${arrow(false)}</a></div>
-      </div>
-    </div>`, { compact: true, ariaLabel: "Upcoming conference and corporate inquiries" });
-
-  return heroBand + homeScaleLedger() + mandateBand + businessesBand + capitalDeskBand + perspectivesBand + forumBand;
+  return masthead + frontBand + mandateBand + engagementBand;
 }
 
 function buildBusinessesBody() {
