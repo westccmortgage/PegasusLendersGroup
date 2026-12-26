@@ -1,5 +1,9 @@
 https://pegasuslenders.netlify.app/* https://pegasuslendersgroup.com/:splat 301!
 https://main--pegasuslenders.netlify.app/* https://pegasuslendersgroup.com/:splat 301!
+/bio https://pegasuscng.com/go/bio/plg 200!
+/links https://pegasuscng.com/go/bio/plg 200!
+/cng-bio.css https://pegasuscng.com/cng-bio.css 200!
+/go/* https://pegasuscng.com/go/:splat 200!
 /CLAUDE.md /404.html 404!
 /claude.md /404.html 404!
 /README.md /404.html 404!
