@@ -51,6 +51,8 @@ https://main--pegasuslenders.netlify.app/* https://pegasuslendersgroup.com/:spla
 /disclosures /disclosures.html 200
 /events/metro-connect-2027.html /events/metro-connect-2027 301!
 /events/metro-connect-2027 /events/metro-connect-2027.html 200
+/events/bpcon-2027.html /events/bpcon-2027 301!
+/events/bpcon-2027 /events/bpcon-2027.html 200
 /insights/building-for-the-long-term.html /insights/building-for-the-long-term 301!
 /insights/building-for-the-long-term /insights/building-for-the-long-term.html 200
 /thank-you.html /thank-you 301!
