@@ -115,6 +115,7 @@ function footer() {
             <li><a href="/insights">Insights</a></li>
             <li><a href="/press-and-media">Press &amp; Media</a></li>
             <li><a href="/events/metro-connect-2027">Metro Connect USA 2027</a></li>
+            <li><a href="/events/bpcon-2027">BPCON2027 (Denver)</a></li>
             <li><a href="https://pegasuscapitalnetwork.com/media-kit?utm_source=pegasuslendersgroup&amp;utm_medium=crosslink"${externalAttrs}>Media &amp; Partner Kit</a></li>
           </ul>
         </div>
@@ -965,6 +966,7 @@ const pages = [
             ${textLink(founderProfile.youtube, "Visit Pegasus News YouTube channel", true)}
             ${textLink("https://youtu.be/JOvxuvzWVqc", "Watch Pegasus Capital Network introduction", true)}
             ${textLink("/events/metro-connect-2027", "Metro Connect USA 2027 hub")}
+            ${textLink("/events/bpcon-2027", "BPCON2027 hub")}
           </div>
         </div>
         <div class="desk-col" style="padding:24px 0 0;border-top-color:var(--gold)">
@@ -988,6 +990,7 @@ const pages = [
         '<div class="action-row">' +
           textLink("https://pegasuscapitalnetwork.com/media-kit?utm_source=pegasuslendersgroup&utm_medium=press", "PCN Media & Partner Kit", true) +
           textLink("/events/metro-connect-2027", "Metro Connect USA 2027 meetings") +
+          textLink("/events/bpcon-2027", "BPCON2027 meetings") +
           textLink("/contact", "Submit a structured inquiry") +
         "</div>"
       ), "slate", { compact: true })
@@ -1031,6 +1034,7 @@ const pages = [
           textLink("/contact", "Contact the group") +
           textLink("/press-and-media", "Conference & media partnerships") +
           textLink("/events/metro-connect-2027", "Metro Connect USA 2027") +
+          textLink("/events/bpcon-2027", "BPCON2027 (Denver)") +
         "</div>"
       ), "white", { compact: true })
   },
@@ -1392,8 +1396,8 @@ for (const event of conferenceHubs) {
         name: event.location,
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Hollywood",
-          addressRegion: "FL",
+          addressLocality: event.addressLocality || "Hollywood",
+          addressRegion: event.addressRegion || "FL",
           addressCountry: "US"
         }
       },
@@ -1411,8 +1415,9 @@ for (const event of conferenceHubs) {
           <p class="eyebrow">Focus Areas</p>
           <ul class="plain-list">${event.focusPoints.map(item => "<li>" + escape(item) + "</li>").join("")}</ul>
           <div class="action-row">
-            ${textLink(`https://pegasuscapitalnetwork.com/infrastructure?utm_source=pegasuslendersgroup&utm_medium=${event.slug}`, "Infrastructure Deal Monitor", true)}
+            ${textLink(`${event.primaryToolUrl || "https://pegasuscapitalnetwork.com/infrastructure"}?utm_source=pegasuslendersgroup&utm_medium=${event.slug}`, event.primaryToolLabel || "Infrastructure Deal Monitor", true)}
             ${textLink(`https://pegasuscapitalnetwork.com/media-kit?utm_source=pegasuslendersgroup&utm_medium=${event.slug}`, "PCN Media & Partner Kit", true)}
+            ${event.officialUrl ? textLink(event.officialUrl, "Official conference site", true) : ""}
             ${textLink("/press-and-media", "Executive bio & Press Room")}
           </div>
         </div>

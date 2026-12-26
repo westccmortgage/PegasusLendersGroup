@@ -13,7 +13,7 @@ export const group = Object.freeze({
   cssVersion: "13",
   scriptVersion: "20261212",
   overview: "A business group focused on real estate capital, business networks and the development of financial platforms.",
-  lastUpdated: "2026-12-19"
+  lastUpdated: "2026-12-26"
 });
 
 export const privateInvestors = Object.freeze({
@@ -156,8 +156,12 @@ export const conferenceHubs = Object.freeze([
     conferenceDates: "February 7–10, 2027",
     onsiteDates: "February 6–9, 2027 (Anatoliy Kanevsky on-site)",
     location: "Hollywood, FL / Miami",
+    addressLocality: "Hollywood",
+    addressRegion: "FL",
     startDate: "2027-02-07",
     endDate: "2027-02-10",
+    primaryToolUrl: "https://pegasuscapitalnetwork.com/infrastructure",
+    primaryToolLabel: "Infrastructure Deal Monitor",
     inquiryLabel: "Conference Meeting — Metro Connect USA 2027",
     focusPoints: [
       "Data-center, power, fiber and land infrastructure capital relationships ($2M+ structured scenarios)",
@@ -170,6 +174,38 @@ export const conferenceHubs = Object.freeze([
       "Sunday, Feb 7, 2027",
       "Monday, Feb 8, 2027",
       "Tuesday, Feb 9, 2027",
+      "Pre-Event / Post-Event Call"
+    ]
+  },
+  {
+    slug: "bpcon-2027",
+    path: "/events/bpcon-2027",
+    name: "BPCON2027 (BiggerPockets)",
+    eyebrow: "Conference Hub · October 17–19, 2027 · Gaylord Rockies Resort · Denver, CO",
+    title: "BPCON2027 — Real Estate Investor & Capital Desk",
+    lead: "Connect with Pegasus Lenders Group and Pegasus Capital Network around BPCON2027 in Denver, Colorado — bringing real estate investors, private lenders, mortgage brokers, builders, and capital partners into one open network.",
+    description: "Meet Pegasus Lenders Group and Pegasus Capital Network around BPCON2027 (October 17–19, 2027, Gaylord Rockies Resort, Denver, CO) for real estate capital discussions, lender directory onboarding, and Pegasus News interviews.",
+    conferenceDates: "October 17–19, 2027",
+    onsiteDates: "October 17–19, 2027 (Denver, CO)",
+    location: "Gaylord Rockies Resort · Denver, CO",
+    addressLocality: "Denver",
+    addressRegion: "CO",
+    startDate: "2027-10-17",
+    endDate: "2027-10-19",
+    officialUrl: "https://www.biggerpockets.com/conferences/bpcon-2027",
+    primaryToolUrl: "https://pegasuscapitalnetwork.com/lenders",
+    primaryToolLabel: "U.S. Lender Directory & Calculators",
+    inquiryLabel: "Conference Meeting — BPCON2027",
+    focusPoints: [
+      "DSCR, bridge, fix-and-flip, ground-up construction and commercial financing scenarios",
+      "Lender, broker, builder and real estate investor onboarding onto Pegasus Capital Network",
+      "Independent construction draw inspections and live deal-room visibility across 47+ U.S. states",
+      "Executive and investor interviews for the Pegasus News YouTube channel"
+    ],
+    meetingWindows: [
+      "Sunday, Oct 17, 2027",
+      "Monday, Oct 18, 2027",
+      "Tuesday, Oct 19, 2027",
       "Pre-Event / Post-Event Call"
     ]
   }

@@ -141,12 +141,18 @@ assert(press.includes("https://www.youtube.com/@PegasusCapitalNetwork"), "press-
 assert(press.includes("partnerships@pegasuslendersgroup.com"), "press-and-media.html: missing partnerships email");
 assert(press.includes("https://pegasuscapitalnetwork.com/media-kit"), "press-and-media.html: missing PCN media kit link");
 
-// Metro Connect 2027 conference hub checks
+// Metro Connect 2027 & BPCON2027 conference hub checks
 const metro = read("events/metro-connect-2027.html");
 assert(metro.includes('name="conference-meeting"') && metro.includes('data-netlify="true"') && metro.includes('action="/thank-you"'), "events/metro-connect-2027.html: missing Netlify meeting form attributes");
 assert(metro.includes("February 7–10, 2027") && metro.includes("February 6–9, 2027"), "events/metro-connect-2027.html: missing dates");
 assert(metro.includes("https://pegasuscapitalnetwork.com/infrastructure"), "events/metro-connect-2027.html: missing Infrastructure Deal Monitor link");
 assert(metro.includes("https://pegasuscapitalnetwork.com/media-kit"), "events/metro-connect-2027.html: missing PCN Media Kit link");
+
+const bpcon = read("events/bpcon-2027.html");
+assert(bpcon.includes('name="conference-meeting"') && bpcon.includes('data-netlify="true"') && bpcon.includes('action="/thank-you"'), "events/bpcon-2027.html: missing Netlify meeting form attributes");
+assert(bpcon.includes("October 17–19, 2027") && bpcon.includes("Denver, CO"), "events/bpcon-2027.html: missing dates or location");
+assert(bpcon.includes("https://www.biggerpockets.com/conferences/bpcon-2027"), "events/bpcon-2027.html: missing official BPCON2027 link");
+assert(bpcon.includes("https://pegasuscapitalnetwork.com/media-kit"), "events/bpcon-2027.html: missing PCN Media Kit link");
 
 // Contact routing form checks
 const contact = read("contact.html");
@@ -195,7 +201,8 @@ for (const rule of [
   "/tools /404.html 404!",
   "/tools/* /404.html 404!",
   "/press-and-media /press-and-media.html 200",
-  "/events/metro-connect-2027 /events/metro-connect-2027.html 200"
+  "/events/metro-connect-2027 /events/metro-connect-2027.html 200",
+  "/events/bpcon-2027 /events/bpcon-2027.html 200"
 ]) {
   assert(redirects.includes(rule), "_redirects: missing rule " + rule);
 }
@@ -205,7 +212,7 @@ const sitemap = read("sitemap.xml");
 for (const route of sitemapRoutes) assert(sitemap.includes("<loc>" + group.domain + route + "</loc>"), "sitemap.xml: route missing " + route);
 assert.equal((sitemap.match(/<loc>/g) || []).length, new Set(sitemapRoutes).size, "sitemap.xml: unexpected URL count");
 const llms = read("llms.txt");
-assert(llms.includes("/press-and-media") && llms.includes("/events/metro-connect-2027"), "llms.txt: missing new corporate routes");
+assert(llms.includes("/press-and-media") && llms.includes("/events/metro-connect-2027") && llms.includes("/events/bpcon-2027"), "llms.txt: missing new corporate routes");
 
 // Zero console.log in all JS/MJS files across the repo
 function checkNoConsoleLog(dir) {
