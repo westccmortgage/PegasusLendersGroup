@@ -1,3 +1,4 @@
+# Pegasus Lenders Group LLC — https://pegasuslendersgroup.com
 User-agent: *
 Allow: /
 
@@ -7,16 +8,16 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: Claude-SearchBot
+User-agent: PerplexityBot
 Allow: /
 
-User-agent: Claude-User
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: GPTBot
-Disallow: /
+Allow: /
 
-User-agent: ClaudeBot
-Disallow: /
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://pegasuslendersgroup.com/sitemap.xml
