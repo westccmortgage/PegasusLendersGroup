@@ -13,6 +13,8 @@ https://main--pegasuslenders.netlify.app/* https://pegasuslendersgroup.com/:spla
 /tools/* /404.html 404!
 /assets/README.md /404.html 404!
 /public/images/README.md /404.html 404!
+/borrowers /financing-scenarios 301
+/borrowers.html /financing-scenarios 301
 /opportunity /financing-scenarios 301
 /opportunity.html /financing-scenarios 301
 /project /financing-scenarios 301
