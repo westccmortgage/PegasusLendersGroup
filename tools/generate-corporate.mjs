@@ -36,7 +36,7 @@ function navLinks(active) {
 
 function marketTape() {
   const items = ecosystemMetrics.map(m => `<a class="tape-item" href="${escape(m.destination)}"${externalAttrs}><span class="tape-val">${escape(m.value)}</span><span class="tape-lbl">${escape(m.label)}</span></a>`).join("\n        ");
-  return `<div class="market-tape" role="region" aria-label="Pegasus Capital Network operating footprint">
+  return `<div class="market-tape" role="region" aria-label="Pegasus verified operating footprint">
     <div class="wrap tape-inner">
       <div class="tape-metrics">
         ${items}
@@ -495,7 +495,7 @@ function buildHomeBody() {
         <div class="masthead-title">
           <p class="eyebrow">${escape(group.name)} · Corporate Overview</p>
           <h1 id="page-title">${escape(group.shortName)}</h1>
-          <p class="masthead-lead">${escape(group.seoDescription)}</p>
+          <p class="masthead-lead">${escape(group.overview)}</p>
         </div>
         <div class="masthead-desk">
           <div class="masthead-actions">
@@ -554,7 +554,7 @@ function buildHomeBody() {
           </article>`;
 
   const deskLedgerRows = [
-    { val: "2,900+", label: "Indexed Companies & Business Directory (PCN)", dest: "https://pegasuscapitalnetwork.com/?utm_source=pegasuslendersgroup&utm_medium=home_ledger" },
+    { val: "2,900+", label: "Lender Directory & 2025 HMDA Rankings", dest: "https://pegasuscapitalnetwork.com/lenders?utm_source=pegasuslendersgroup&utm_medium=home_ledger" },
     { val: "179+", label: "Lending Programs & Loan Calculators", dest: "https://pegasuscapitalnetwork.com/calculators?utm_source=pegasuslendersgroup&utm_medium=home_ledger" },
     { val: "Live", label: "Infrastructure Deal Monitor", dest: "https://pegasuscapitalnetwork.com/infrastructure?utm_source=pegasuslendersgroup&utm_medium=home_ledger" },
     { val: "Active", label: "Construction Draw Inspections", dest: "https://pegasuscapitalnetwork.com/inspections?utm_source=pegasuslendersgroup&utm_medium=home_ledger" }
