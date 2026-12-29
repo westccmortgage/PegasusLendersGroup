@@ -847,7 +847,8 @@ const pages = [
     file: "index.html",
     path: "/",
     title: group.shortName,
-    description: group.overview,
+    fullTitle: group.seoTitle,
+    description: group.seoDescription,
     sitemap: true,
     body: buildHomeBody()
   },
@@ -1461,7 +1462,7 @@ writeFileSync(new URL("sitemap.xml", root), sitemap);
 
 const machineReadable = `# Pegasus Lenders Group LLC
 
-> ${group.overview}
+> ${group.seoDescription}
 
 ## Corporate pages
 ${navigation.map(n => "- " + group.domain + n.path + " — " + n.label).join("\n")}
@@ -1517,7 +1518,13 @@ const routePaths = [
 // Netlify and sites-host normalize trailing slashes before matching.
 const redirects = `https://pegasuslenders.netlify.app/* ${group.domain}/:splat 301!
 https://main--pegasuslenders.netlify.app/* ${group.domain}/:splat 301!
+/bio https://pegasuscng.com/go/bio/plg 200!
+/links https://pegasuscng.com/go/bio/plg 200!
+/cng-bio.css https://pegasuscng.com/cng-bio.css 200!
+/go/* https://pegasuscng.com/go/:splat 200!
 ${internalBlocks}
+/borrowers /financing-scenarios 301
+/borrowers.html /financing-scenarios 301
 /opportunity /financing-scenarios 301
 /opportunity.html /financing-scenarios 301
 /project /financing-scenarios 301

@@ -27,6 +27,16 @@ for (const url of urls) {
   assert(html.includes(`href="tel:${group.phone}"`), `${path}: existing telephone lost`);
 }
 assert(existsSync(fileURLToPath(new URL(group.socialImage.slice(1), root))));
+const homepage = read("index.html");
+assert(homepage.includes('<title>' + group.seoTitle.replace(/&/g, "&amp;") + '</title>'), "Homepage title must identify PLG corporate");
+assert(homepage.includes('<meta name="description" content="' + group.seoDescription + '">'));
+assert(!organizationSchema.sameAs && !organizationSchema.subOrganization, "Separate Pegasus brands must not be asserted as PLG identity or legal subsidiaries");
+assert.equal(organizationSchema.brand.length, 3);
+assert.equal(organizationSchema.founder.sameAs.length, 1);
+assert(organizationSchema.founder.sameAs[0].includes("/in/"), "Founder sameAs should be a personal profile");
+const redirects = read("_redirects");
+for (const alias of ["/borrowers", "/borrowers.html"]) assert(redirects.includes(alias + " /financing-scenarios 301"));
+assert(redirects.includes("/go/* https://pegasuscng.com/go/:splat 200!"), "Existing CNG routes must remain");
 const article = read("insights/building-for-the-long-term.html");
 const articleSchemas = JSON.parse(article.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
 assert(articleSchemas.some(s => s["@type"] === "Article" && s.datePublished === "2026-12-04"));
@@ -56,7 +66,7 @@ if (base) {
     const followed = await fetch(new URL(alias, base));
     assert.equal(followed.status, 200, `${alias}: redirect loop or missing target`);
   }
-  for (const path of ["/opportunity", "/project.html"]) {
+  for (const path of ["/opportunity", "/project.html", "/borrowers", "/borrowers.html"]) {
     const response = await fetch(new URL(path, base), { redirect: "manual" });
     assert.equal(response.status, 301);
     assert.equal(new URL(response.headers.get("location"), base).pathname, "/financing-scenarios");

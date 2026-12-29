@@ -13,6 +13,8 @@ export const group = Object.freeze({
   cssVersion: "13",
   scriptVersion: "20261212",
   overview: "A business group focused on real estate capital, business networks and the development of financial platforms.",
+  seoTitle: "Pegasus Lenders Group LLC | Corporate & Real Estate Capital",
+  seoDescription: "Pegasus Lenders Group is the corporate center of Pegasus Capital Network, developing Pegasus Direct Lending and educational Pegasus Private Network.",
   lastUpdated: "2026-12-26"
 });
 
@@ -258,10 +260,7 @@ export const founderSchema = Object.freeze({
   jobTitle: founderProfile.jobTitle,
   url: group.domain + "/leadership",
   worksFor: { "@id": group.domain + "/#organization" },
-  sameAs: [
-    founderProfile.linkedin,
-    founderProfile.youtube
-  ]
+  sameAs: [founderProfile.linkedin]
 });
 
 export const organizationSchema = Object.freeze({
@@ -273,33 +272,38 @@ export const organizationSchema = Object.freeze({
   logo: group.domain + group.mark,
   email: group.email,
   telephone: group.phoneFormatted,
-  description: group.overview,
+  description: group.seoDescription,
   founder: {
     "@type": "Person",
     "@id": founderProfile.id,
     name: founderProfile.name,
     jobTitle: founderProfile.jobTitle,
     url: group.domain + "/leadership",
-    sameAs: [
-      founderProfile.linkedin,
-      founderProfile.youtube
-    ]
+    sameAs: [founderProfile.linkedin]
   },
-  sameAs: [
-    founderProfile.companyLinkedin,
-    founderProfile.youtube,
-    "https://www.instagram.com/pegasuscapitalnetwork/"
-  ],
-  subOrganization: [
+  brand: [
     {
-      "@type": "Organization",
-      name: "Pegasus Capital Network",
-      url: "https://pegasuscapitalnetwork.com"
+      "@type": "Brand",
+      "name": "Pegasus Capital Network",
+      "url": "https://pegasuscapitalnetwork.com/",
+      "description": "Operating business discovery and professional network.",
+      "sameAs": [
+        "https://www.linkedin.com/company/pegasus-capital-network/",
+        "https://www.youtube.com/@PegasusCapitalNetwork",
+        "https://www.instagram.com/pegasuscapitalnetwork/"
+      ]
     },
     {
-      "@type": "Organization",
-      name: "Pegasus Private Network",
-      url: "https://pegasusprivatenetwork.com"
+      "@type": "Brand",
+      "name": "Pegasus Direct Lending",
+      "url": "https://pegasusdirectlending.com/",
+      "description": "Developing private real estate credit initiative; not a current offering."
+    },
+    {
+      "@type": "Brand",
+      "name": "Pegasus Private Network",
+      "url": "https://pegasusprivatenetwork.com/",
+      "description": "Educational real-world asset initiative; no live securities offering or trading."
     }
   ]
 });
